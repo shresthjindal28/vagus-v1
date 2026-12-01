@@ -7,7 +7,8 @@ import { routes } from "@/lib/routes";
 import { track } from "@/lib/analytics";
 import { MediaSlot } from "./ui/media-slot";
 
-type View = "grid" | "map";
+const views = ["grid", "locations"] as const;
+type View = (typeof views)[number];
 
 interface Filters {
   industries: string[];
@@ -23,6 +24,9 @@ export function ProjectFilters({
   filters: Filters;
   projects: Project[];
 }) {
+  const availableCategories = filters.categories.filter(({ slug }) =>
+    projects.some((project) => project.categorySlugs.includes(slug)),
+  );
   const [view, setView] = useState<View>("grid");
   const [industry, setIndustry] = useState<string | null>(null);
   const [category, setCategory] = useState<string | null>(null);
@@ -71,7 +75,7 @@ export function ProjectFilters({
           </div>
 
           <div className="flex items-center gap-1" role="group" aria-label="View">
-            {(["grid", "map"] as View[]).map((value) => (
+            {views.map((value) => (
               <button
                 key={value}
                 type="button"
@@ -91,7 +95,7 @@ export function ProjectFilters({
         </div>
 
         <div className="flex flex-wrap gap-2 py-5" role="group" aria-label="Filter by capability">
-          {filters.categories.map((item) => (
+          {availableCategories.map((item) => (
             <button
               key={item.slug}
               type="button"
@@ -112,17 +116,31 @@ export function ProjectFilters({
           {visible.length} of {projects.length} projects
         </p>
 
-        {view === "map" ? (
-          <MediaSlot
-            label="Styled map tiles with clustered pins — the grid below is the accessible equivalent"
-            className="aspect-[16/9] w-full"
-          />
-        ) : null}
-
         {visible.length === 0 ? (
           <p className="py-16 text-body-lg text-ink">
             No projects match those filters yet. Clear one to widen the search.
           </p>
+        ) : view === "locations" ? (
+          <ul className="divide-y divide-hairline border-y border-hairline">
+            {visible.map((project) => (
+              <li key={project.slug}>
+                <Link
+                  href={routes.project(project.slug)}
+                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto]"
+                >
+                  <span className="col-start-1 row-start-2 sm:row-start-1">
+                    <span className="block text-body text-ink">{project.suburb}</span>
+                    <span className="mono-fact">Victoria · {project.year}</span>
+                  </span>
+                  <span className="col-start-1 row-start-1 sm:col-start-2">
+                    <span className="block font-display text-display-4 text-ink group-hover:text-accent">{project.name}</span>
+                    <span className="mono-fact">{project.industry}</span>
+                  </span>
+                  <span className="col-start-2 row-span-2 row-start-1 text-accent sm:col-start-3 sm:row-span-1" aria-hidden="true">↗</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         ) : (
           <ul className="grid gap-10 pt-6 md:grid-cols-2 xl:grid-cols-3">
             {visible.map((project) => (

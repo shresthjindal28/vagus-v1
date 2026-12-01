@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/lib/content/site";
 import { routes, contactWithContext } from "@/lib/routes";
 import { ButtonLink } from "@/components/ui/button";
-import { Section } from "@/components/ui/primitives";
+import { Kicker, Section } from "@/components/ui/primitives";
 import { PageMasthead } from "@/components/ui/page-masthead";
 import { FaqList } from "@/components/faq-list";
 
@@ -68,7 +68,14 @@ export default function FaqPage() {
       />
 
       <Section surface="tint" data-treatment="C" label="Questions">
-        <FaqList faqs={faqs} />
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
+          <div>
+            <Kicker>Good questions. Clear answers.</Kicker>
+            <h2 className="mt-6 text-display-3">Before you get started.</h2>
+            <p className="measure mt-4 text-body">From the first site visit to life after installation.</p>
+          </div>
+          <FaqList faqs={faqs} />
+        </div>
       </Section>
 
       <Section surface="dark" data-treatment="F" label="Start a consultation">

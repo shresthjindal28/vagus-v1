@@ -1,10 +1,10 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { site } from "@/lib/content/site";
 import { routes, contactWithContext } from "@/lib/routes";
 import { ButtonLink } from "@/components/ui/button";
 import { Kicker, Section } from "@/components/ui/primitives";
 import { PageMasthead } from "@/components/ui/page-masthead";
-import { MediaSlot } from "@/components/ui/media-slot";
 
 export const metadata: Metadata = {
   title: "About",
@@ -41,26 +41,44 @@ export default function AboutPage() {
 
       <PageMasthead
         kicker="About"
-        title="An engineering company that installs."
-        lead="Vagus Energy has designed and delivered renewable infrastructure across Victoria since 2014. We employ our own engineers and our own crews."
+        title="Renewable energy, built by the people who deliver it."
+        lead="Since 2014, we’ve designed and delivered renewable energy systems across Victoria. From the first conversation to the final connection, we see the whole system."
         index="02 / The practice"
-        imageLabel="Consultation meeting with our engineers"
-      />
+        imageSrc="/hero-renewable.png"
+      >
+        <ButtonLink href={contactWithContext("about")}>Start a project</ButtonLink>
+      </PageMasthead>
 
-      <Section surface="dark" data-treatment="B" label="Founder message">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <MediaSlot label="Founder message — video, captioned" className="aspect-video" />
+      <Section surface="light" data-treatment="B" label="About Vagus Energy">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <Kicker>From the founder</Kicker>
-            <blockquote className="mt-6">
-              <p className="text-display-4">
-                “We started because too many systems were being sold before they were
-                designed. That order is the whole problem.”
-              </p>
-              <footer className="mono-fact mt-6">
-                <cite className="not-italic">Founder, Vagus Energy</cite>
-              </footer>
-            </blockquote>
+            <Kicker>About Vagus Energy</Kicker>
+            <h2 className="mt-6 text-display-3">One team, from design to installation.</h2>
+            <p className="measure mt-6 text-body-lg">
+              Our engineers and installation crews work as one team across solar, storage,
+              EV charging and grid integration. We make better energy practical for the
+              places we live and work.
+            </p>
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden bg-surface">
+            <Image src="/hero-electrician.jpg" alt="Electrician working on an installation" fill sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover" />
+          </div>
+        </div>
+      </Section>
+
+      <Section surface="dark" data-treatment="B" label="Why we exist">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div className="relative aspect-[4/3] overflow-hidden bg-surface">
+            <Image src="/hero-solar-homes.png" alt="Solar-powered homes in a green valley" fill sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover" />
+          </div>
+          <div>
+            <Kicker>Why we exist</Kicker>
+            <h2 className="mt-6 text-display-3">A better energy future takes more than good hardware.</h2>
+            <div className="measure mt-6 space-y-4 text-body-lg">
+              <p>Homes, businesses and communities need systems designed to work together and keep working long after installation.</p>
+              <p>We bring design, equipment and delivery under one roof with practical advice and a team that stays accountable from start to finish.</p>
+            </div>
+            <ButtonLink href={routes.vision} className="mt-8" variant="secondary">How we think</ButtonLink>
           </div>
         </div>
       </Section>

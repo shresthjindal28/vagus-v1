@@ -36,6 +36,67 @@ export async function generateMetadata({
   };
 }
 
+const systemStages = [
+  { title: "Generate", detail: "Solar energy from your roof", icon: "M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0" },
+  { title: "Store", detail: "Energy ready when you need it", icon: "M9 4V2h6v2M6 4h12v18H6zM13 8l-3 5h4l-3 5" },
+  { title: "Use", detail: "Power your building and your drive", icon: "m3 11 9-8 9 8M5 9v12h14V9M10 21v-7h4v7" },
+  { title: "Optimise", detail: "Monitor, manage and fine-tune", icon: "M4 3v18h17M8 16l4-5 4 2 5-7" },
+];
+
+const keyFeatures = [
+  {
+    title: "Designed to your load profile",
+    body: "Sized to how the building actually draws power, not a catalogue default.",
+  },
+  {
+    title: "Network-aware engineering",
+    body: "Export limits, switchboard and connection constraints resolved before install.",
+  },
+  {
+    title: "Battery- and EV-ready",
+    body: "Architecture sized so storage or charging can be added without re-engineering.",
+  },
+  {
+    title: "One accountable team",
+    body: "The engineer who designs the system stays with it through commissioning.",
+  },
+  {
+    title: "Measured after handover",
+    body: "Performance is monitored against the design and tuned, not assumed.",
+  },
+  {
+    title: "Single warranty relationship",
+    body: "Workmanship and equipment answer to one party, not a chain of subcontractors.",
+  },
+];
+
+const batteryFeatures = [
+  {
+    title: "Usable capacity and reserve",
+    body: "Define the usable kWh, reserve level and expected household or business loads in the proposed design.",
+  },
+  {
+    title: "Inverter compatibility",
+    body: "Check the proposed battery against the existing or planned inverter and the AC- or DC-coupled architecture.",
+  },
+  {
+    title: "Essential-circuit backup",
+    body: "Identify essential circuits, changeover equipment and backup limitations before choosing a system. Backup is included only where specified in the design.",
+  },
+  {
+    title: "Charge and discharge power",
+    body: "Match the proposed power rating to peak demand and the appliances expected to run together, alongside the storage capacity.",
+  },
+  {
+    title: "Placement and access",
+    body: "Confirm the installation location, access, clearances and manufacturer siting requirements during the site assessment.",
+  },
+  {
+    title: "Commissioning and monitoring",
+    body: "Include charge and discharge checks, backup testing where specified, monitoring setup and operating guidance in the handover plan.",
+  },
+];
+
 const installProcess = [
   { when: "Wk 0", title: "Site assessment" },
   { when: "Wk 1", title: "Engineered design" },
@@ -109,7 +170,7 @@ export default async function SolutionPage({
                 {site.consultationCta}
               </ButtonLink>
               <ButtonLink href="#specifications" variant="secondary" size="lg">
-                Spec sheet
+                View specifications
               </ButtonLink>
             </div>
           </div>
@@ -117,26 +178,31 @@ export default async function SolutionPage({
         </div>
       </Section>
 
-      <Section surface="cream" data-treatment="D" bleed label="System architecture">
-        <div className="container-grid">
-          <Kicker>System architecture</Kicker>
-        </div>
-        <MediaSlot
-          label="Full-bleed engineering diagram — labelled nodes, hover reveals each component's role"
-          className="mt-8 aspect-[21/9] w-full"
-        />
+      <Section surface="cream" data-treatment="D" label="System architecture">
+        <Kicker>Connected by design</Kicker>
+        <h2 className="mt-6 text-display-3">Every part. Working together.</h2>
+        <p className="measure mt-4 text-body-lg">Your system is designed around your property, your usage and your plans.</p>
+        <ol className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+          {systemStages.map((stage) => (
+            <li key={stage.title} className="bg-bg p-6">
+              <svg className="size-8 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d={stage.icon} />
+              </svg>
+              <h3 className="mt-4 text-display-4">{stage.title}</h3>
+              <p className="mt-3 text-body-sm">{stage.detail}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mono-fact mt-6">Components depend on your engineered design.</p>
       </Section>
 
       <Section surface="light" data-treatment="A" label="Key features">
         <Kicker>Key features</Kicker>
-        <ul className="mt-12 grid gap-10 md:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: 6 }, (_, index) => (
-            <li key={index}>
-              <div className="size-8 border border-hairline-strong" aria-hidden="true" />
-              <h3 className="mt-4 text-display-4">Feature {index + 1}</h3>
-              <p className="mt-3 text-body-sm">
-                One line describing what this does for the system.
-              </p>
+        <ul className="mt-10 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          {(solution.slug === "battery-storage" ? batteryFeatures : keyFeatures).map((feature) => (
+            <li key={feature.title} className="border-t border-hairline pt-6">
+              <h3 className="text-display-4">{feature.title}</h3>
+              <p className="mt-3 text-body-sm">{feature.body}</p>
             </li>
           ))}
         </ul>
@@ -144,7 +210,10 @@ export default async function SolutionPage({
 
       <Section surface="tint" data-treatment="C" label="Installation process">
         <Kicker>Installation</Kicker>
-        <h2 className="mt-6 max-w-[18ch] text-display-3">Five steps, five weeks.</h2>
+        <h2 className="mt-6 max-w-[18ch] text-display-3">From assessment to switch-on.</h2>
+        <p className="measure mt-6 text-body-sm">
+          This five-week schedule is illustrative. Timing is confirmed for each project and depends on site assessment, network approvals and equipment availability.
+        </p>
         <ol className="mt-12 grid gap-px border border-hairline bg-hairline md:grid-cols-2 xl:grid-cols-5">
           {installProcess.map((step) => (
             <li key={step.title} className="bg-bg p-6">
@@ -205,36 +274,19 @@ export default async function SolutionPage({
         </Section>
       ) : null}
 
-      <Section surface="light" data-treatment="C" id="specifications" label="Specifications">
+      <Section surface="light" data-treatment="C" id="specifications" className="scroll-mt-32" label="Specifications">
         <Kicker>Specifications</Kicker>
         <h2 className="mt-6 text-display-3">The full detail.</h2>
-        <div className="mt-10 overflow-x-auto">
-          <table className="w-full min-w-[36rem] border-collapse text-body-sm">
-            <caption className="sr-only">
-              {solution.name} technical specifications
-            </caption>
-            <thead>
-              <tr className="border-b border-hairline-strong">
-                <th scope="col" className="py-3 text-left font-normal">
-                  <span className="kicker">Specification</span>
-                </th>
-                <th scope="col" className="py-3 text-left font-normal">
-                  <span className="kicker">Value</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {specs.map((spec) => (
-                <tr key={spec} className="border-b border-hairline">
-                  <th scope="row" className="py-3 text-left font-normal text-ink">
-                    {solution.name} range
-                  </th>
-                  <td className="py-3 font-mono">{spec}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        {specs.length > 0 ? (
+          <ul className="mt-10 grid gap-px border border-hairline bg-hairline sm:grid-cols-2 xl:grid-cols-3">
+            {specs.map((spec) => (
+              <li key={spec} className="bg-bg p-6 font-mono text-body-sm text-ink">{spec}</li>
+            ))}
+          </ul>
+        ) : null}
+        <p className="measure mt-8 text-body-sm">
+          Full component schedules and datasheets are issued with your engineered design.
+        </p>
       </Section>
 
       <Section surface="cream" data-treatment="F" label="Start a consultation">

@@ -4,7 +4,7 @@ import { routes } from "@/lib/routes";
 import { Container, Kicker } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
-  title: "Received",
+  title: "Demo enquiry complete",
   robots: { index: false, follow: false },
 };
 
@@ -19,17 +19,16 @@ export default function ThankYouPage() {
     <div data-surface="cream">
       <section className="section pt-[calc(var(--nav-height)+64px)]">
         <Container>
-          <Kicker>Received</Kicker>
+          <Kicker>Demo confirmation</Kicker>
           <h1 className="mt-8 max-w-[16ch] text-display-2">
-            An engineer has your details.
+            Your demo journey is complete.
           </h1>
           <p className="measure mt-8 text-lead">
-            One of our engineers reviews every enquiry personally and will call you back,
-            usually within one business day. Not a salesperson.
+            This was a simulated enquiry. No details were sent or saved, and no callback was booked.
           </p>
 
           <div className="mt-16 border-t border-hairline pt-10">
-            <p className="kicker">While you wait</p>
+            <p className="kicker">Continue exploring</p>
             <ul className="mt-6 space-y-1">
               {onward.map((item) => (
                 <li key={item.href}>

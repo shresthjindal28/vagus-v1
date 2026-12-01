@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { allSolutions } from "@/lib/content/categories";
 import { routes } from "@/lib/routes";
@@ -46,11 +46,9 @@ function Field({
   );
 }
 
-export function ContactForm() {
+export function ContactForm({ context }: { context: string | null }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const formId = useId();
-  const context = searchParams.get("context");
 
   const [inquiry, setInquiry] = useState(inquiryTypes[0].value);
   const [started, setStarted] = useState(false);
@@ -60,6 +58,8 @@ export function ContactForm() {
 
   return (
     <form
+      aria-label="Contact enquiry"
+      aria-describedby={`${formId}-demo-note`}
       className="border border-hairline p-6 lg:p-10"
       onFocus={() => {
         if (started) return;
@@ -143,7 +143,7 @@ export function ContactForm() {
       </div>
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-        <p className="mono-fact">No obligation · free site assessment</p>
+        <p id={`${formId}-demo-note`} className="mono-fact">Demo only · no enquiry is sent</p>
         <Button type="submit" size="lg" loading={sending}>
           Send
         </Button>

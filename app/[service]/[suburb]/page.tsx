@@ -96,9 +96,8 @@ export default async function LocalLandingPage({
               {service.name} in {suburb.name}.
             </h1>
             <p className="measure mt-8 text-lead">
-              We have been designing systems in {suburb.name} since {suburb.servingSince}.
-              The local housing stock and network conditions shape what we specify here —
-              this is not a template page with a suburb name dropped into it.
+              Our designs account for local buildings, energy use and network conditions,
+              with a site assessment to find the right fit for your property.
             </p>
             <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
               <li className="mono-fact">
@@ -154,12 +153,13 @@ export default async function LocalLandingPage({
               us, and applied to your figure rather than claimed back later.
             </p>
           </div>
-          <div>
-            <Kicker>Service area</Kicker>
-            <MediaSlot
-              label={`Service area — ${suburb.name} + 5km`}
-              className="mt-6 aspect-[4/3]"
-            />
+          <div className="border border-hairline bg-surface p-6 lg:p-10">
+            <Kicker>Service area · {suburb.postcode}</Kicker>
+            <h3 className="mt-4 text-display-4">{suburb.name}, {suburb.state}</h3>
+            <p className="mt-4 text-body">Local site assessments, engineered systems and installation support.</p>
+            <ButtonLink href={contactWithContext(`${service.slug}-${suburb.slug}`)} className="mt-6" variant="secondary">
+              Arrange a site visit
+            </ButtonLink>
           </div>
         </div>
       </Section>

@@ -9,6 +9,7 @@ export function PageMasthead({
   lead,
   index,
   imageLabel,
+  imageSrc,
   children,
 }: {
   kicker: string;
@@ -16,6 +17,7 @@ export function PageMasthead({
   lead?: string;
   index?: string;
   imageLabel?: string;
+  imageSrc?: string;
   children?: ReactNode;
 }) {
   return (
@@ -37,7 +39,7 @@ export function PageMasthead({
 
           <div className="masthead__media">
             <Image
-              src={dummyImage(imageLabel ?? title)}
+              src={imageSrc ?? dummyImage(imageLabel ?? title)}
               alt=""
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"

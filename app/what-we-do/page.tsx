@@ -11,7 +11,7 @@ import { MediaSlot } from "@/components/ui/media-slot";
 export const metadata: Metadata = {
   title: "What we do",
   description:
-    "Five business capabilities — renewable energy, electric mobility, energy efficiency, community energy and future services — and the solutions inside each.",
+    "Four business capabilities — renewable energy, electric mobility, energy efficiency and community energy — and the solutions inside each.",
   alternates: { canonical: routes.whatWeDo },
 };
 
@@ -29,10 +29,11 @@ const audiences = [
 ];
 
 export default function WhatWeDoPage() {
+  const launchCategories = categories.filter((category) => category.slug !== "future-services");
   const schema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    itemListElement: categories.map((category, index) => ({
+    itemListElement: launchCategories.map((category, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: category.name,
@@ -49,8 +50,8 @@ export default function WhatWeDoPage() {
 
       <PageMasthead
         kicker="What we do"
-        title="Five capabilities. One instrument."
-        lead="These are the five things Vagus does. The services you buy sit inside them — so you can see the whole business before you choose a part of it."
+        title="Better energy. Designed together."
+        lead="Solar, storage, electric mobility and smarter energy use. Explore what we do, and find the right solution for your home, business or community."
         index="01 / Capabilities"
         imageLabel="Renewable Energy"
       />
@@ -58,11 +59,11 @@ export default function WhatWeDoPage() {
       <Section surface="tint" data-treatment="D" label="Ecosystem">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <MediaSlot
-            label="Interactive SVG — how the five categories interconnect"
+            label="Engineering an integrated energy system"
             className="aspect-[4/3]"
           />
           <ol className="border-t border-hairline">
-            {categories.map((category) => (
+            {launchCategories.map((category) => (
               <li key={category.slug} className="border-b border-hairline">
                 <Link
                   href={routes.category(category.slug)}
@@ -84,7 +85,7 @@ export default function WhatWeDoPage() {
         </div>
       </Section>
 
-      {categories.map((category, index) => (
+      {launchCategories.map((category, index) => (
         <Section
           key={category.slug}
           id={category.slug}
@@ -140,7 +141,7 @@ export default function WhatWeDoPage() {
       <Section surface="tint" data-treatment="C" label="Why an integrated system">
         <Kicker>Why integrated</Kicker>
         <h2 className="mt-6 max-w-[20ch] text-display-3">
-          The benefits are benefits of integration.
+          One system. More possibilities.
         </h2>
         <ul className="mt-12 grid gap-10 md:grid-cols-2 xl:grid-cols-4">
           {integrationBenefits.map((benefit) => (
