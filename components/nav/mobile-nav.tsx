@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { megaMenuModel, primaryNav } from "@/lib/content/navigation";
 import { routes } from "@/lib/routes";
-import { site } from "@/lib/content/site";
 import { track } from "@/lib/analytics";
 import { ButtonLink } from "@/components/ui/button";
 import { TierBadge } from "@/components/ui/primitives";
@@ -55,11 +54,18 @@ export function MobileNav({
       }
     };
 
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const onBreakpointChange = () => {
+      if (desktop.matches) onClose();
+    };
+
     document.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onBreakpointChange);
     sheetRef.current?.querySelector<HTMLElement>("a, button")?.focus();
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onBreakpointChange);
       document.body.style.overflow = overflow;
       previouslyFocused?.focus();
     };
@@ -190,11 +196,11 @@ export function MobileNav({
             href={routes.contact}
             size="lg"
             onClick={() => {
-              track("cta_click", { page: "mobile_sheet", label: site.consultationCta });
+              track("cta_click", { page: "mobile_sheet", label: "Request a quote" });
               onClose();
             }}
           >
-            {site.consultationCta}
+            Request a quote
           </ButtonLink>
           <ButtonLink href={routes.shop} variant="secondary" size="lg" onClick={onClose}>
             Shop ↗

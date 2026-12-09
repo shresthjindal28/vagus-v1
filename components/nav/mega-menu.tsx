@@ -48,13 +48,19 @@ export function MegaMenu({
       headings[next].focus();
     };
 
-    const onScroll = () => onClose();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const onBreakpointChange = () => {
+      if (!desktop.matches) onClose();
+    };
 
     document.addEventListener("keydown", onKeyDown);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    desktop.addEventListener("change", onBreakpointChange);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("scroll", onScroll);
+      desktop.removeEventListener("change", onBreakpointChange);
+      document.body.style.overflow = previousOverflow;
     };
   }, [open, onClose]);
 
@@ -67,7 +73,7 @@ export function MegaMenu({
       id={panelId}
       data-surface="base"
       hidden={!open}
-      className="absolute inset-x-0 top-full hidden shadow-menu xl:block"
+      className="fixed inset-x-0 bottom-0 top-[calc(var(--header-row-height)+1px)] hidden overflow-y-auto overscroll-contain shadow-menu xl:block"
       style={{
         opacity: open ? 1 : 0,
         visibility: open ? "visible" : "hidden",
@@ -76,7 +82,16 @@ export function MegaMenu({
     >
       <div className="hairline-t border-t">
         <div className="container-grid py-10">
-          <div className="grid grid-cols-[repeat(5,minmax(0,1fr))_320px] gap-6">
+          <div className="mb-6 flex justify-end">
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex min-h-11 items-center gap-3 rounded-full border border-hairline px-5 text-body-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              Close menu <span aria-hidden="true" className="text-xl">×</span>
+            </button>
+          </div>
+          <div className="grid grid-cols-[repeat(5,minmax(0,1fr))_minmax(220px,1.5fr)] gap-6">
             {model.columns.map((column) => (
               <div key={column.href}>
                 <Link
@@ -130,7 +145,7 @@ export function MegaMenu({
                           tier: solution.tier,
                         });
                       }}
-                      className="block border border-hairline p-4 transition-colors hover:border-accent"
+                      className="block rounded-xl border border-hairline p-4 transition-colors hover:border-accent hover:bg-accent/10"
                     >
                       <span className="block text-body-sm text-ink">
                         {solution.name}

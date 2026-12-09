@@ -29,11 +29,10 @@ const audiences = [
 ];
 
 export default function WhatWeDoPage() {
-  const launchCategories = categories.filter((category) => category.slug !== "future-services");
   const schema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    itemListElement: launchCategories.map((category, index) => ({
+    itemListElement: categories.map((category, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: category.name,
@@ -63,7 +62,7 @@ export default function WhatWeDoPage() {
             className="aspect-[4/3]"
           />
           <ol className="border-t border-hairline">
-            {launchCategories.map((category) => (
+            {categories.map((category) => (
               <li key={category.slug} className="border-b border-hairline">
                 <Link
                   href={routes.category(category.slug)}
@@ -85,7 +84,7 @@ export default function WhatWeDoPage() {
         </div>
       </Section>
 
-      {launchCategories.map((category, index) => (
+      {categories.map((category, index) => (
         <Section
           key={category.slug}
           id={category.slug}

@@ -75,8 +75,27 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="hero" data-surface="base">
-        <div className="hero__glow" aria-hidden="true" />
+      <section className="hero" data-surface="contrast">
+        <div className="hero__media">
+          <Image
+            src={heroImageLight}
+            alt=""
+            width={2200}
+            height={1464}
+            fetchPriority="high"
+            sizes="100vw"
+            className="hero__image hero__image--light"
+          />
+          <Image
+            src={heroImageDark}
+            alt=""
+            width={2200}
+            height={1467}
+            fetchPriority="high"
+            sizes="100vw"
+            className="hero__image hero__image--dark"
+          />
+        </div>
 
         <div className="container-grid hero__inner">
           <div className="hero__top">
@@ -90,25 +109,6 @@ export default function HomePage() {
               <span className="hero__line hero__line--accent">for what&rsquo;s</span>
               <span className="hero__line hero__line--shift">next.</span>
             </h1>
-
-            <div className="hero__media">
-              <Image
-                src={heroImageLight}
-                alt=""
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="hero__image hero__image--light"
-              />
-              <Image
-                src={heroImageDark}
-                alt=""
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="hero__image hero__image--dark"
-              />
-            </div>
           </div>
 
           <div className="hero__base">
@@ -247,9 +247,9 @@ export default function HomePage() {
       <Section surface="tint" data-treatment="C" label="How we work">
         <Kicker>How we work</Kicker>
         <h2 className="mt-6 max-w-[18ch] text-display-3">Method, not salesmanship.</h2>
-        <ul className="mt-12 grid gap-10 md:grid-cols-2 xl:grid-cols-4">
+        <ul className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {howWeWork.map((item) => (
-            <li key={item.index}>
+            <li key={item.index} className="rounded-xl border border-hairline bg-surface p-6">
               <span className="kicker">{item.index}</span>
               <h3 className="mt-4 text-display-4">{item.title}</h3>
               <p className="mt-3 text-body-sm">{item.body}</p>
@@ -373,6 +373,18 @@ export default function HomePage() {
             </ButtonLink>
           </div>
         </div>
+      </Section>
+
+      <Section surface="tint" tight label="Accreditations and assurance">
+        <h2 className="text-display-4">Accreditations and assurance</h2>
+        <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          {[...site.accreditations.map(({ label }) => label), "Australian owned"].map((label) => (
+            <li key={label} className="flex min-h-28 flex-col items-center justify-center gap-3 rounded-xl border border-hairline bg-surface p-4 text-center text-body-sm font-medium text-ink">
+              <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-accent/10 text-accent">✓</span>
+              {label}
+            </li>
+          ))}
+        </ul>
       </Section>
     </>
   );

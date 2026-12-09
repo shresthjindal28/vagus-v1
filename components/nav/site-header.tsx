@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { primaryNav } from "@/lib/content/navigation";
 import { routes } from "@/lib/routes";
 import { site } from "@/lib/content/site";
-import { heroSurface } from "@/lib/nav-surface";
 import { track } from "@/lib/analytics";
-import { ButtonLink } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { MegaMenu } from "./mega-menu";
 import { MobileNav } from "./mobile-nav";
@@ -70,8 +69,8 @@ export function SiteHeader() {
 
   useEffect(() => clearHoverTimer, []);
 
-  const surface = sheetOpen || panelOpen ? "base" : heroSurface();
-  const isTransparent = !frosted && !panelOpen && !sheetOpen;
+  const closeSheet = useCallback(() => setSheetOpen(false), []);
+  const closePanelWithFocus = useCallback(() => closePanel(true), [closePanel]);
 
   return (
     <>
@@ -80,40 +79,62 @@ export function SiteHeader() {
       </a>
 
       <header
-        data-surface={surface}
+        data-surface="base"
+        onPointerOver={(event) => {
+          if (event.pointerType === "mouse" && (event.target as Element).closest("nav a, [data-header-home], .header-quote, a[href='/shop']")) {
+            clearHoverTimer();
+            closePanel();
+          }
+        }}
+        onClick={(event) => {
+          if ((event.target as Element).closest("a")) {
+            clearHoverTimer();
+            closePanel();
+          }
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            clearHoverTimer();
+            closePanel();
+          }
+        }}
         onMouseLeave={() => {
           clearHoverTimer();
           closePanel();
         }}
-        className="fixed inset-x-0 top-0 z-[100]"
+        className="fixed inset-x-0 top-0 z-[100] border-b border-hairline [--header-row-height:var(--nav-height)] data-[compact=true]:[--header-row-height:var(--nav-height-scrolled)]"
+        data-compact={frosted}
         style={{
           transform: hidden && !panelOpen && !sheetOpen ? "translateY(-100%)" : "none",
-          transition: `transform var(--duration-base) var(--ease), background-color var(--duration-base) var(--ease)`,
-          backgroundColor: isTransparent ? "transparent" : "var(--v-nav-fill)",
-          backdropFilter: isTransparent ? "none" : "saturate(180%) blur(20px)",
-          WebkitBackdropFilter: isTransparent ? "none" : "saturate(180%) blur(20px)",
-          borderBottom: isTransparent
-            ? "1px solid transparent"
-            : "1px solid var(--v-hairline)",
+          transition: "transform var(--duration-base) var(--ease)",
         }}
       >
         <div
-          className="container-grid flex items-center justify-between gap-6"
+          className="container-grid flex items-center justify-between gap-3 xl:gap-6"
           style={{
-            height: frosted ? "var(--nav-height-scrolled)" : "var(--nav-height)",
+            height: "var(--header-row-height)",
             transition: "height var(--duration-base) var(--ease)",
           }}
         >
           <Link
             href={routes.home}
-            className="wordmark text-body-lg"
+            data-header-home
+            className="flex shrink-0 items-center"
             onClick={() => track("nav_click", { surface: "header", label: "wordmark" })}
           >
-            {site.wordmark}
+            <Image
+              src="/logo-text-transparent.png"
+              alt={site.name}
+              width={153}
+              height={47}
+              loading="eager"
+              unoptimized
+              className="header-logo h-auto w-[clamp(104px,34vw,153px)]"
+            />
           </Link>
 
           <nav aria-label="Primary" className="hidden xl:block">
-            <ul className="flex items-center gap-8">
+            <ul className="flex h-14 items-center gap-7 2xl:gap-9">
               {primaryNav.map((item) =>
                 item.hasPanel ? (
                   <li key={item.href}>
@@ -122,7 +143,10 @@ export function SiteHeader() {
                       type="button"
                       aria-expanded={panelOpen}
                       aria-controls={panelId}
-                      onClick={() => setPanelOpen((value) => !value)}
+                      onClick={() => {
+                        clearHoverTimer();
+                        setPanelOpen((value) => !value);
+                      }}
                       onPointerEnter={(event) => {
                         if (event.pointerType !== "mouse") return;
                         clearHoverTimer();
@@ -138,7 +162,7 @@ export function SiteHeader() {
                           closePanel(true);
                         }
                       }}
-                      className="flex min-h-11 items-center gap-1.5 text-body-sm text-ink"
+                      className="flex min-h-11 items-center gap-1.5 text-[0.95rem] font-medium text-ink transition-colors hover:text-accent"
                     >
                       {item.label}
                       <svg
@@ -166,7 +190,7 @@ export function SiteHeader() {
                       onClick={() =>
                         track("nav_click", { surface: "header", label: item.label })
                       }
-                      className="flex min-h-11 items-center text-body-sm text-ink transition-colors hover:text-accent"
+                      className="flex min-h-11 items-center text-[0.95rem] font-medium text-ink transition-colors hover:text-accent"
                     >
                       {item.label}
                     </Link>
@@ -176,7 +200,7 @@ export function SiteHeader() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-4">
+          <div className="flex shrink-0 items-center gap-2 md:gap-4">
             <Link
               href={routes.shop}
               className="hidden min-h-11 items-center text-body-sm text-muted transition-colors hover:text-ink xl:flex"
@@ -184,27 +208,35 @@ export function SiteHeader() {
               Shop ↗
             </Link>
             <ThemeToggle />
-            <span className="hidden xl:block">
-              <ButtonLink
-                href={routes.contact}
-                onClick={() =>
-                  track("cta_click", {
-                    page: pathname,
-                    section: "header",
-                    label: site.consultationCta,
-                  })
-                }
-              >
-                {site.consultationCta}
-              </ButtonLink>
-            </span>
+            <Link
+              href={routes.contact}
+              onClick={() =>
+                track("cta_click", {
+                  page: pathname,
+                  section: "header",
+                  label: "Request a quote",
+                })
+              }
+              onPointerEnter={(event) => {
+                const button = event.currentTarget;
+                const bounds = button.getBoundingClientRect();
+                button.style.setProperty("--cursor-x", `${event.clientX - bounds.left}px`);
+                button.style.setProperty("--cursor-y", `${event.clientY - bounds.top}px`);
+              }}
+              className="header-quote group relative isolate hidden min-h-12 items-center gap-2 overflow-hidden rounded-full border px-4 text-sm font-medium sm:inline-flex md:gap-4 md:px-7"
+            >
+              Request a quote
+              <span aria-hidden="true" className="text-lg transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">
+                →
+              </span>
+            </Link>
 
             <button
               type="button"
               aria-expanded={sheetOpen}
               aria-controls={sheetId}
               onClick={() => setSheetOpen((value) => !value)}
-              className="grid size-11 place-items-center text-ink xl:hidden"
+              className="grid size-11 place-items-center rounded-md border border-hairline text-ink xl:hidden"
             >
               <span className="sr-only">{sheetOpen ? "Close menu" : "Open menu"}</span>
               <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
@@ -228,12 +260,12 @@ export function SiteHeader() {
           </div>
         </div>
 
-        <MegaMenu open={panelOpen} onClose={() => closePanel(true)} panelId={panelId} />
+        <MegaMenu open={panelOpen} onClose={closePanelWithFocus} panelId={panelId} />
       </header>
 
       <MobileNav
         open={sheetOpen}
-        onClose={() => setSheetOpen(false)}
+        onClose={closeSheet}
         sheetId={sheetId}
       />
     </>
