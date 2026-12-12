@@ -2,65 +2,90 @@ import type { Metadata } from "next";
 import { site } from "@/lib/content/site";
 import { routes } from "@/lib/routes";
 import { ButtonLink } from "@/components/ui/button";
-import { Kicker, Section } from "@/components/ui/primitives";
+import { Section } from "@/components/ui/primitives";
 import { PageMasthead } from "@/components/ui/page-masthead";
 import { ContactForm } from "@/components/contact-form";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: { absolute: "Solar & Battery Consultation | Vagus Energy" },
   description:
-    "Start a consultation with a Vagus Energy engineer. No obligation, free site assessment, usually a call back within one business day.",
+    "Start a consultation with Vagus Energy about solar, battery storage or EV charging for your home or business in Victoria.",
   alternates: { canonical: routes.contact },
 };
+
+const appointmentSteps = [
+  {
+    title: "We review your details",
+    body: "Your property details and a recent bill help us understand how much electricity you use.",
+  },
+  {
+    title: "We talk through your goals",
+    body: "We discuss what matters to you, from lowering bills to backup power or charging an EV.",
+  },
+  {
+    title: "We prepare a proposal",
+    body: "We set out the recommended system, expected performance and costs for your site.",
+  },
+];
 
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
   const query = await searchParams;
   const context = typeof query.context === "string" ? query.context : null;
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: site.name,
-    url: `${site.url}${routes.contact}`,
-    description: site.positioning,
-    areaServed: { "@type": "State", name: "Victoria, Australia" },
-  };
+  const { address, email, phone, phoneHref } = site.contact;
+  const mapAddress = encodeURIComponent(address.join(", "));
+  const emailHref = `mailto:${email}${context === "shop" ? "?subject=Product%20enquiry" : ""}`;
 
   return (
     <div data-surface="cream">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
-
       <PageMasthead
         kicker="Contact"
-        title="Find us at our Melbourne base."
-        lead="From our studio in Carlton, our engineers design and deliver solar, storage and EV charging systems for homes, businesses and communities across Victoria."
-        imageSrc="/vagus%20images/pexels-quang-nguyen-vinh-222549-35105432.jpg"
+        title={context === "shop" ? "Ask us about energy products" : "Start your consultation"}
+        lead={context === "shop" ? "Tell us what you’re looking for, or call or email the team directly for pricing, availability and compatibility." : "Tell us about your home or business and what you’d like to achieve with solar, battery storage or EV charging."}
+        imageLabel="Rooftop solar installation"
       >
-        <ButtonLink href="#contact-enquiry" variant="secondary">Start an enquiry</ButtonLink>
+        <ButtonLink href="#contact-enquiry" variant="secondary">Go to the enquiry form</ButtonLink>
       </PageMasthead>
 
-      <Section surface="tint" label="Visit our Melbourne studio">
+      <Section surface="light" id="contact-enquiry" className="scroll-mt-nav" label="Enquiry form">
+        <div className="grid gap-10 xl:grid-cols-[1fr_1.5fr]">
+          <div>
+            <h2 className="text-display-3">Enquiry form</h2>
+            <p className="measure mt-6 text-body-lg">
+              Use the form to prepare an email, or reach us directly on <a className="text-accent underline underline-offset-4" href={phoneHref}>{phone}</a> or at <a className="text-accent underline underline-offset-4" href={emailHref}>{email}</a>.
+            </p>
+          </div>
+          <ContactForm context={context} />
+        </div>
+      </Section>
+
+      <Section surface="tint" label="What happens next">
+        <h2 className="text-display-3">What happens next</h2>
+        <ol className="mt-10 grid gap-8 md:grid-cols-3">
+          {appointmentSteps.map((step, index) => (
+            <li key={step.title} className="border-t border-hairline pt-6">
+              <h3 className="text-display-4">{index + 1}. {step.title}</h3>
+              <p className="mt-3 text-body-sm">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section surface="light" label="Contact details">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <Kicker>Visit us</Kicker>
-            <h2 className="mt-6 text-display-3">Melbourne is our home base.</h2>
-            <p className="measure mt-6 text-body-lg">
-              We’re close to the homes and sites we work on, so assessments, installs and aftercare all come from the same local team.
-            </p>
+            <h2 className="text-display-3">Contact details</h2>
             <dl className="mt-8 space-y-4 border-y border-hairline py-6 text-ink">
-              <div><dt className="kicker">Visit</dt><dd>139 Cardigan Street, Carlton VIC 3053</dd></div>
-              <div><dt className="kicker">Call</dt><dd><a className="hover:text-accent hover:underline" href="tel:1300698248">1300 698 248</a></dd></div>
-              <div><dt className="kicker">Email</dt><dd><a className="hover:text-accent hover:underline" href="mailto:hello@vagus.energy">hello@vagus.energy</a></dd></div>
+              <div><dt className="kicker">Address</dt><dd>{address.join(", ")}</dd></div>
+              <div><dt className="kicker">Phone</dt><dd><a className="hover:text-accent hover:underline" href={phoneHref}>{phone}</a></dd></div>
+              <div><dt className="kicker">Email</dt><dd><a className="hover:text-accent hover:underline" href={emailHref}>{email}</a></dd></div>
             </dl>
-            <ButtonLink className="mt-6" variant="secondary" href="https://www.google.com/maps/dir/?api=1&destination=139%20Cardigan%20Street%2C%20Carlton%20VIC%203053%2C%20Australia" target="_blank" rel="noopener noreferrer">
+            <ButtonLink className="mt-6" variant="secondary" href={`https://www.google.com/maps/dir/?api=1&destination=${mapAddress}`} target="_blank" rel="noopener noreferrer">
               Get directions <span aria-hidden="true">↗</span>
             </ButtonLink>
           </div>
           <iframe
-            title="Map showing Vagus Energy at 139 Cardigan Street, Carlton"
-            src="https://maps.google.com/maps?q=139%20Cardigan%20Street%2C%20Carlton%20VIC%203053&z=15&output=embed"
+            title="Map of the Vagus Energy address in Carlton"
+            src={`https://maps.google.com/maps?q=${mapAddress}&z=15&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             className="aspect-[4/3] min-h-64 w-full border border-hairline bg-surface"
@@ -68,22 +93,18 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
         </div>
       </Section>
 
-      <Section surface="light" id="contact-enquiry" className="scroll-mt-nav" label="Start an enquiry">
-        <div className="grid gap-10 xl:grid-cols-[1fr_1.5fr]">
+      <Section surface="tint" label="Frequently asked before booking">
+        <h2 className="text-display-3">Frequently asked before booking</h2>
+        <dl className="mt-8 grid gap-8 md:grid-cols-2">
           <div>
-            <Kicker>Get started</Kicker>
-            <h2 className="mt-6 text-display-3">An engineer will call you back.</h2>
-            <p className="measure mt-6 text-body-lg">
-              Tell us about your property and what you want to achieve. Our team will help you work out the next step.
-            </p>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-              <li className="mono-fact">No obligation</li>
-              <li className="mono-fact">Free site assessment</li>
-              <li className="mono-fact">NETCC Approved Seller</li>
-            </ul>
+            <dt className="text-display-4">What should I have ready?</dt>
+            <dd className="measure mt-3 text-body-sm">Have a recent electricity bill and your suburb or postcode handy. Let us know about any existing solar panels, batteries or EV chargers.</dd>
           </div>
-          <ContactForm context={context} />
-        </div>
+          <div>
+            <dt className="text-display-4">Which areas do you service?</dt>
+            <dd className="measure mt-3 text-body-sm">We’re based in Carlton, Victoria. Share your postcode so we can confirm availability for your location and project.</dd>
+          </div>
+        </dl>
       </Section>
     </div>
   );

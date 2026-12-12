@@ -20,7 +20,7 @@ export function SiteFooter() {
           </h2>
         </div>
         <Link href={routes.contact} className="site-footer__cta">
-          Request a quote<span aria-hidden="true">↗</span>
+          {site.consultationCta}<span aria-hidden="true">↗</span>
         </Link>
       </div>
 
@@ -46,22 +46,18 @@ export function SiteFooter() {
         <div className="site-footer__connect">
           <p className="site-footer__label">Find us</p>
           <address>
-            139 Cardigan Street
+            {site.contact.address[0]}
             <br />
-            Carlton VIC 3053
+            {site.contact.address[1]}
             <br />
-            Melbourne, Australia
+            {site.contact.address[2]}
           </address>
-          <a href="mailto:hello@vagus.energy">hello@vagus.energy ↗</a>
-          <a href="tel:1300698248">1300 698 248</a>
+          <a href={`mailto:${site.contact.email}`}>{site.contact.email} ↗</a>
+          <a href={site.contact.phoneHref}>{site.contact.phone}</a>
         </div>
       </div>
 
-      <ul className="site-footer__accreditations">
-        {site.accreditations.map((item) => (
-          <li key={item.label}>{item.label}</li>
-        ))}
-      </ul>
+      <p className="site-footer__accreditations">ABN {site.abn}</p>
 
       <div className="site-footer__bottom">
         <p>© 2026 Vagus Energy</p>

@@ -77,7 +77,6 @@ export function MegaMenu({
       style={{
         opacity: open ? 1 : 0,
         visibility: open ? "visible" : "hidden",
-        transition: `opacity var(--duration-base) var(--ease), visibility var(--duration-base)`,
       }}
     >
       <div className="hairline-t border-t">
@@ -86,7 +85,7 @@ export function MegaMenu({
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex min-h-11 items-center gap-3 rounded-full border border-hairline px-5 text-body-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex min-h-11 items-center gap-3 rounded-full border border-hairline px-5 text-body-sm font-medium text-ink hover:border-accent hover:text-accent"
             >
               Close menu <span aria-hidden="true" className="text-xl">×</span>
             </button>
@@ -114,7 +113,7 @@ export function MegaMenu({
                           onClick={() =>
                             linkClick(column.name, solution.name, solution.tier)
                           }
-                          className="flex min-h-11 items-center gap-2 text-body-sm text-body transition-colors hover:text-ink"
+                          className="flex min-h-11 items-center gap-2 text-body-sm text-body hover:text-ink"
                         >
                           {solution.name}
                           {solution.tier === "P1" ? <TierBadge tier="P1" /> : null}
@@ -145,7 +144,7 @@ export function MegaMenu({
                           tier: solution.tier,
                         });
                       }}
-                      className="block rounded-xl border border-hairline p-4 transition-colors hover:border-accent hover:bg-accent/10"
+                      className="block rounded-xl border border-hairline p-4 hover:border-accent hover:bg-accent/10"
                     >
                       <span className="block text-body-sm text-ink">
                         {solution.name}
@@ -164,14 +163,12 @@ export function MegaMenu({
                   onClick={() => linkClick("featured_project", model.featured.slug, null)}
                   className="mt-6 block border-t border-hairline pt-4"
                 >
-                  <span className="kicker">Featured project</span>
+                  <span className="kicker">Project example</span>
                   <span className="mt-2 block text-body-sm text-ink">
                     {model.featured.name}
                   </span>
                   <span className="mono-fact mt-1 block">
-                    {model.featured.metrics
-                      .map((metric) => `${metric.value} ${metric.label}`)
-                      .join(" · ")}
+                    {model.featured.design}
                   </span>
                 </Link>
               ) : null}

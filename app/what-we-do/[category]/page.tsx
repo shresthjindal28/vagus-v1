@@ -52,7 +52,7 @@ export default async function CategoryPage({
 
   return (
     <>
-      <div data-surface="dark">
+      <div data-surface="light">
         <Breadcrumbs
           trail={[
             { label: "What we do", href: routes.whatWeDo },
@@ -60,7 +60,7 @@ export default async function CategoryPage({
           ]}
         />
 
-        <Section surface="dark" data-treatment="B" label={category.name}>
+        <Section surface="light" data-treatment="B" label={category.name}>
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <div>
               <Kicker>
@@ -76,7 +76,7 @@ export default async function CategoryPage({
                 ))}
               </ul>
             </div>
-            <MediaSlot label={`${category.name} — real install`} className="aspect-[4/3]" />
+            <MediaSlot label={`${category.name}`} className="aspect-[4/3]" />
           </div>
         </Section>
       </div>
@@ -88,9 +88,16 @@ export default async function CategoryPage({
           <div className="mt-10 border border-dashed border-hairline p-10">
             <h2 className="text-display-4">Being engineered now.</h2>
             <p className="measure mt-4 text-body-sm">
-              This capability is live as a category and will fill out over the coming
-              releases. If you need it before then, tell us what you are planning.
+              These are areas we are exploring. If you have a project in mind, tell us what you are planning.
             </p>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+              {category.solutions.map((solution) => (
+                <li key={solution.slug} className="rounded-xl border border-hairline bg-surface p-4">
+                  <h3 className="text-body-lg">{solution.name}</h3>
+                  <p className="mt-2 text-body-sm">{solution.outcome}</p>
+                </li>
+              ))}
+            </ul>
             <div className="mt-8">
               <ButtonLink href={contactWithContext(category.slug)}>
                 Tell us what you need
@@ -104,7 +111,7 @@ export default async function CategoryPage({
                 <li key={solution.slug} className="lg:col-span-2">
                   <Link
                     href={routes.solution(category.slug, solution.slug)}
-                    className="group grid gap-8 border border-hairline p-6 transition-colors hover:border-accent lg:grid-cols-2 lg:items-center"
+                    className="group grid gap-8 border border-hairline p-6 hover:border-accent lg:grid-cols-2 lg:items-center"
                   >
                     <MediaSlot label={solution.name} className="aspect-[16/10]" />
                     <div>
@@ -132,7 +139,7 @@ export default async function CategoryPage({
                 <li key={solution.slug}>
                   <Link
                     href={routes.solution(category.slug, solution.slug)}
-                    className="group flex h-full flex-col border border-hairline p-6 transition-colors hover:border-accent"
+                    className="group flex h-full flex-col border border-hairline p-6 hover:border-accent"
                   >
                     <MediaSlot label={solution.name} className="aspect-[3/2]" />
                     <span className="mt-6 flex items-center gap-3">
@@ -181,7 +188,7 @@ export default async function CategoryPage({
         )}
       </Section>
 
-      <section data-surface="dark" data-treatment="E">
+      <section data-surface="light" data-treatment="E">
         <MediaSlot label={`${category.name} — proof`} className="min-h-[60svh] w-full">
           <Container>
             <ul className="grid gap-10 md:grid-cols-3">
@@ -201,21 +208,21 @@ export default async function CategoryPage({
       </section>
 
       {projects.length ? (
-        <Section surface="dark" data-treatment="A" label="Projects in this category">
-          <Kicker>Projects in this category</Kicker>
+        <Section surface="light" data-treatment="A" label="Project examples">
+          <Kicker>Project examples</Kicker>
           <ul className="mt-12 grid gap-8 lg:grid-cols-3">
             {projects.map((project) => (
               <li key={project.slug}>
                 <Link href={routes.project(project.slug)} className="group block">
                   <MediaSlot label={project.name} className="aspect-[4/3]" />
                   <span className="mono-fact mt-4 block">
-                    {project.industry} · {project.suburb}
+                    {project.industry} · Example scope
                   </span>
                   <span className="mt-2 block font-display text-display-4 text-ink group-hover:text-accent">
                     {project.name}
                   </span>
                   <span className="mono-fact mt-3 block">
-                    {project.metrics.map((metric) => `${metric.value} ${metric.label}`).join(" · ")}
+                    {project.challenge}
                   </span>
                 </Link>
               </li>

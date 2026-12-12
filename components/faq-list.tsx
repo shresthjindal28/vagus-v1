@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useId, useState, useSyncExternalStore } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 
 function subscribeToHash(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
@@ -18,19 +18,10 @@ export function FaqList({
 }) {
   const baseId = useId();
   const hash = useSyncExternalStore(subscribeToHash, readHash, () => "");
-  const [override, setOverride] = useState<{ index: number | null } | null>(null);
+  const [override, setOverride] = useState<{ hash: string; index: number | null } | null>(null);
 
   const hashIndex = faqs.findIndex((faq) => slugify(faq.question) === hash);
-  const openIndex = override ? override.index : hashIndex >= 0 ? hashIndex : null;
-
-  const toggle = useCallback(
-    (index: number) =>
-      setOverride((current) => {
-        const isOpen = (current ? current.index : null) === index;
-        return { index: isOpen ? null : index };
-      }),
-    [],
-  );
+  const openIndex = override?.hash === hash ? override.index : hashIndex;
 
   return (
     <ul className="border-t border-hairline">
@@ -51,7 +42,7 @@ export function FaqList({
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                onClick={() => toggle(index)}
+                onClick={() => setOverride({ hash, index: isOpen ? null : index })}
                 className="flex min-h-16 w-full items-center justify-between gap-6 py-5 text-left text-body-lg text-ink"
               >
                 {faq.question}

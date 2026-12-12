@@ -1,13 +1,15 @@
 import type { NextConfig } from "next";
-import { legacySolutionRedirects } from "./lib/routes";
+import { legacySolutionRedirects, routes } from "./lib/routes";
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
-  },
   async redirects() {
     return [
       ...legacySolutionRedirects(),
+      {
+        source: "/solutions/ev-charging",
+        destination: routes.solution("electric-mobility", "home-ev-charging"),
+        permanent: true,
+      },
       {
         source: "/solutions",
         destination: "/what-we-do",

@@ -106,15 +106,11 @@ export function SiteHeader() {
         data-compact={frosted}
         style={{
           transform: hidden && !panelOpen && !sheetOpen ? "translateY(-100%)" : "none",
-          transition: "transform var(--duration-base) var(--ease)",
         }}
       >
         <div
           className="container-grid flex items-center justify-between gap-3 xl:gap-6"
-          style={{
-            height: "var(--header-row-height)",
-            transition: "height var(--duration-base) var(--ease)",
-          }}
+          style={{ height: "var(--header-row-height)" }}
         >
           <Link
             href={routes.home}
@@ -162,7 +158,7 @@ export function SiteHeader() {
                           closePanel(true);
                         }
                       }}
-                      className="flex min-h-11 items-center gap-1.5 text-[0.95rem] font-medium text-ink transition-colors hover:text-accent"
+                      className="flex min-h-11 items-center gap-1.5 text-[0.95rem] font-medium text-ink hover:text-accent"
                     >
                       {item.label}
                       <svg
@@ -171,7 +167,6 @@ export function SiteHeader() {
                         aria-hidden="true"
                         style={{
                           transform: panelOpen ? "rotate(180deg)" : "none",
-                          transition: "transform var(--duration-micro) var(--ease)",
                         }}
                       >
                         <path
@@ -190,7 +185,7 @@ export function SiteHeader() {
                       onClick={() =>
                         track("nav_click", { surface: "header", label: item.label })
                       }
-                      className="flex min-h-11 items-center text-[0.95rem] font-medium text-ink transition-colors hover:text-accent"
+                      className="flex min-h-11 items-center text-[0.95rem] font-medium text-ink hover:text-accent"
                     >
                       {item.label}
                     </Link>
@@ -203,7 +198,7 @@ export function SiteHeader() {
           <div className="flex shrink-0 items-center gap-2 md:gap-4">
             <Link
               href={routes.shop}
-              className="hidden min-h-11 items-center text-body-sm text-muted transition-colors hover:text-ink xl:flex"
+              className="hidden min-h-11 items-center text-body-sm text-muted hover:text-ink xl:flex"
             >
               Shop ↗
             </Link>
@@ -217,16 +212,10 @@ export function SiteHeader() {
                   label: "Request a quote",
                 })
               }
-              onPointerEnter={(event) => {
-                const button = event.currentTarget;
-                const bounds = button.getBoundingClientRect();
-                button.style.setProperty("--cursor-x", `${event.clientX - bounds.left}px`);
-                button.style.setProperty("--cursor-y", `${event.clientY - bounds.top}px`);
-              }}
               className="header-quote group relative isolate hidden min-h-12 items-center gap-2 overflow-hidden rounded-full border px-4 text-sm font-medium sm:inline-flex md:gap-4 md:px-7"
             >
               Request a quote
-              <span aria-hidden="true" className="text-lg transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">
+              <span aria-hidden="true" className="text-lg">
                 →
               </span>
             </Link>

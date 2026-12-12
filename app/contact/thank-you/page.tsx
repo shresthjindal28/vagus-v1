@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const onward = [
-  { label: "View recent projects →", href: routes.projects },
+  { label: "View project examples →", href: routes.projects },
   { label: "How a system is designed →", href: routes.resources },
   { label: "What we do →", href: routes.whatWeDo },
 ];
@@ -34,7 +34,7 @@ export default function ThankYouPage() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="flex min-h-11 items-center text-body-lg text-ink transition-colors hover:text-accent"
+                    className="flex min-h-11 items-center text-body-lg text-ink hover:text-accent"
                   >
                     {item.label}
                   </Link>

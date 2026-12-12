@@ -1,60 +1,67 @@
+import Image from "next/image";
 import type { Metadata } from "next";
-import { projects, projectFilters } from "@/lib/content/projects";
+import { featuredProjects, projectTypes } from "@/lib/content/projects";
+import { photos } from "@/lib/content/media";
 import { site } from "@/lib/content/site";
 import { routes, contactWithContext } from "@/lib/routes";
 import { ButtonLink } from "@/components/ui/button";
 import { Section } from "@/components/ui/primitives";
 import { PageMasthead } from "@/components/ui/page-masthead";
 import { ProjectFilters } from "@/components/project-filters";
+import victoriaMap from "./victoria-map.webp";
 
 export const metadata: Metadata = {
-  title: "Projects",
+  title: { absolute: "Solar & Battery Projects Across Victoria | Vagus Energy" },
   description:
-    "Completed renewable infrastructure across Victoria — residential, commercial, community and government systems with measured performance.",
+    "Explore illustrative solar, battery storage and EV charging project scopes for homes, businesses and farms in Victoria.",
   alternates: { canonical: routes.projects },
 };
 
-export default function ProjectsPage() {
-  const filters = projectFilters();
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListElement: projects.map((project, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: project.name,
-      url: `${site.url}${routes.project(project.slug)}`,
-    })),
-  };
+export default async function ProjectsPage({ searchParams }: PageProps<"/projects">) {
+  const projects = featuredProjects();
+  const { industry } = await searchParams;
+  const initialFilter = typeof industry === "string"
+    ? [...projectTypes, ...projects.map((project) => project.industry)].find(
+        (value) => value.toLowerCase() === industry.toLowerCase(),
+      )
+    : undefined;
 
   return (
-    <div data-surface="dark">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    <div data-surface="light">
+      <PageMasthead
+        kicker="Projects"
+        title="Renewable infrastructure for real-world sites"
+        lead="Explore how different energy needs shape the design of solar, battery storage and EV charging systems."
+        imageSrc={photos.commercial}
       />
 
-      <PageMasthead
-        kicker="Selected work"
-        title={`${projects.length} systems, measured after handover.`}
-        index="04 / Project archive"
-        imageLabel="Norwood Manufacturing — full-bleed"
-      >
-        <ul className="flex flex-wrap gap-x-8 gap-y-3">
-          <li className="mono-fact">{projects.length} projects</li>
-          <li className="mono-fact">46.2 MW installed</li>
-          <li className="mono-fact">2014—2026</li>
-          <li className="mono-fact">{filters.locations.length} suburbs</li>
-        </ul>
-      </PageMasthead>
+      <ProjectFilters key={initialFilter} projects={projects} initialFilter={initialFilter} />
 
-      <ProjectFilters filters={filters} projects={projects} />
+      <Section surface="tint" data-treatment="D" label="Service area">
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h2 className="text-display-3">Melbourne and regional Victoria</h2>
+            <p className="mt-5 max-w-[54ch] text-body-lg">
+              Tell us where you’re based and what you’d like to install. We’ll confirm coverage and discuss what your site needs.
+            </p>
+          </div>
+          <figure>
+            <Image
+              className="h-auto w-full border border-hairline"
+              src={victoriaMap}
+              alt="Map of Victoria showing Melbourne on the state’s southern coast"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+            <figcaption className="mt-2 text-body-sm">
+              Map data from <a className="underline" href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-1-states-provinces/">Natural Earth</a>.
+            </figcaption>
+          </figure>
+        </div>
+      </Section>
 
-      <Section surface="dark" data-treatment="C" label="Start a consultation">
-        <div className="flex flex-col items-start justify-between gap-8 border-t border-hairline pt-12 lg:flex-row lg:items-end">
-          <h2 className="max-w-[18ch] text-display-3">
-            Discuss a project at your scale.
-          </h2>
+      <Section surface="light" data-treatment="C" label="Start a consultation">
+        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <h2 className="max-w-[18ch] text-display-3">Your project could be next</h2>
           <div className="flex flex-wrap gap-4">
             <ButtonLink href={contactWithContext("projects")} size="lg">
               {site.consultationCta}

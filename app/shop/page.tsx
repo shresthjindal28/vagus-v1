@@ -1,25 +1,26 @@
 import type { Metadata } from "next";
-import { site } from "@/lib/content/site";
+import { contactWithContext, routes } from "@/lib/routes";
+import { ButtonLink } from "@/components/ui/button";
 import { PageMasthead } from "@/components/ui/page-masthead";
-import { ShopRedirect } from "@/components/shop-redirect";
 
 export const metadata: Metadata = {
-  title: "Shop",
-  robots: { index: false, follow: false },
+  title: { absolute: "Solar & Energy Products Shop | Vagus Energy" },
+  description: "Ask Vagus Energy about solar, battery storage and EV charging products, including equipment compatibility and availability.",
+  alternates: { canonical: routes.shop },
+  robots: { index: false, follow: true },
 };
 
 export default function ShopPage() {
   return (
-    <div data-surface="dark">
-      <PageMasthead
-        kicker="Shop"
-        title="You are leaving vagus.energy."
-        lead="Our hardware store runs on a separate platform. Your account and checkout live there, not here. Nothing about your consultation is affected."
-        index="08 / Hardware"
-        imageLabel="Battery Storage"
-      >
-        <ShopRedirect url={site.shopUrl} />
-      </PageMasthead>
-    </div>
+    <PageMasthead
+      kicker="Shop"
+      title="Solar and energy products"
+      lead="For product availability, pricing or advice on equipment for your system, get in touch with the Vagus Energy team."
+      imageLabel="Inverter and electrical equipment"
+    >
+      <ButtonLink href={contactWithContext("shop")} size="lg">
+        Enquire about products
+      </ButtonLink>
+    </PageMasthead>
   );
 }

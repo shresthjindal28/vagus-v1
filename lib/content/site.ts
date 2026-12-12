@@ -2,32 +2,21 @@ export const site = {
   name: "Vagus Energy",
   wordmark: "VAGUS",
   url: "https://vagus.energy",
-
-  positioning: "Renewable infrastructure engineered as one system, from generation to charge.",
-
+  positioning: "Solar, battery storage and EV charging designed around the way you use energy.",
   consultationCta: "Start a consultation",
-
-  accreditations: [
-    { label: "NETCC Approved Seller", number: "[NETCC NO.]" },
-    { label: "Solar Victoria Approved Retailer", number: null },
-    { label: "Electrical Contractor Licence", number: "[LIC NO.]" },
-  ],
-
-  abn: "[ABN]",
-
+  contact: {
+    email: "hello@vagus.energy",
+    phone: "1300 698 248",
+    phoneHref: "tel:1300698248",
+    address: ["139 Cardigan Street", "Carlton VIC 3053", "Australia"],
+  },
+  abn: "55 619 546 360",
   acknowledgement:
     "Vagus Energy acknowledges the Traditional Owners of the lands on which we work, and pays respect to Elders past and present.",
-
   trustBar: [
-    "10+ yrs",
-    "2,500+ projects",
-    "30 MW+ installed",
-    "NETCC Approved Seller",
-    "Solar Victoria Approved Retailer",
-    "25-yr warranty",
-    "4.9★ Google",
     "Australian owned",
+    "Based in Victoria",
+    "Itemised proposals",
+    "Monitoring and aftercare",
   ],
-
-  shopUrl: "https://shop.vagus.energy",
 } as const;

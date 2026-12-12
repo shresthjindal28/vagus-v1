@@ -144,7 +144,6 @@ export function MobileNav({
                       aria-hidden="true"
                       style={{
                         transform: isOpen ? "rotate(180deg)" : "none",
-                        transition: "transform var(--duration-micro) var(--ease)",
                       }}
                     >
                       <path
