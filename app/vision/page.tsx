@@ -68,7 +68,7 @@ export default function VisionPage() {
 
       <Section surface="light" data-treatment="B" label="Where we are heading">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <MediaSlot label="Solar installation" src={photos.installation} alt="A technician fitting a solar panel on a roof" className="aspect-[4/3] motion-safe:[&_img]:animate-[hero-photo-in_800ms_ease-out_both]" />
+          <MediaSlot label="Solar installation" src={photos.installation} alt="A technician fitting a solar panel on a roof" className="aspect-[4/3]" />
           <div>
             <h2 className="text-display-3">Where we are heading</h2>
             <ul className="mt-8 space-y-6">

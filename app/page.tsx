@@ -76,14 +76,6 @@ const benefits = [
   ["A system designed to last", "We plan for access, maintenance and future additions, with clear assumptions behind the design and payback."],
 ];
 
-const reasons = [
-  ["Energy sector experience", "Our team brings more than a decade of Australian energy sector experience."],
-  ["Engineering first", "We size the system from your electricity use, roof and plans for the site."],
-  ["Residential and commercial expertise", "Households, farms and businesses use power differently. We account for those patterns in the design."],
-  ["Transparent pricing and payback", "Your itemised proposal shows the assumptions behind estimated savings and payback."],
-  ["Victorian support and aftercare", "We explain how to monitor your system and what to do if you need support after installation."],
-];
-
 const questions = [
   ["How does solar work?", "Panels turn sunlight into electricity and an inverter makes it usable in your home or business. Surplus can charge a battery or be exported where permitted."],
   ["How much does solar cost?", "Cost depends on the equipment, system size, roof and electrical work. An itemised proposal sets out the price after a site and usage review."],
@@ -97,11 +89,21 @@ const questions = [
 export default function HomePage() {
   return (
     <>
-      <section className="hero" data-surface="light">
+      <section className="hero" data-surface="contrast">
+        <div className="hero__media">
+          <Image
+            src={photos.solar}
+            alt="Rows of solar panels across a valley"
+            fill
+            sizes="100vw"
+            fetchPriority="high"
+            className="hero__image"
+          />
+        </div>
         <div className="container-grid hero__inner">
           <div className="hero__top">
             <span className="hero__eyebrow">Victoria, Australia</span>
-            <span className="hero__index">Renewable infrastructure</span>
+            <span className="hero__index">01 / Renewable infrastructure</span>
           </div>
           <div className="hero__main">
             <h1 className="hero__title">
@@ -119,37 +121,28 @@ export default function HomePage() {
               <ButtonLink href={routes.projects} size="lg" variant="secondary">See our projects</ButtonLink>
             </div>
           </div>
-          <div className="hero__media">
-            <Image
-              src={photos.solar}
-              alt="Rows of solar panels across a valley"
-              fill
-              sizes="(max-width: 1664px) 100vw, 1600px"
-              fetchPriority="high"
-              className="hero__image"
-            />
-          </div>
         </div>
       </section>
 
       <Section surface="light" label="The Vagus story">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <h2 className="text-display-3">Australia has the sun. Most systems don’t make the most of it.</h2>
+            <Kicker>The Vagus story</Kicker>
+            <h2 className="mt-5 text-display-3">Australia has the sun. Most systems don’t make the most of it.</h2>
             <p className="measure mt-6 text-lead">
               A roof can generate plenty of electricity while a home or business still buys most
               of its power after dark. Shade, roof orientation and when you use electricity all
               affect how much a system can save.
             </p>
-            <h3 className="mt-6 text-display-4">The Vagus story</h3>
             <p className="measure mt-4">
               We started Vagus Energy to design systems from the customer’s usage data. We
               check what the site can generate, compare equipment and sizing options, and explain
-              the numbers before you choose a system.
+              the numbers before you choose a system. Our team brings more than a decade of
+              experience in Australia’s energy sector.
             </p>
             <Link href={routes.about} className="mt-6 inline-block text-accent">About Vagus Energy →</Link>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-hairline">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
             <Image
               src={photos.inverter}
               alt="Wall-mounted residential inverter and electrical equipment"
@@ -202,12 +195,12 @@ export default function HomePage() {
         <Kicker>Project showcase</Kicker>
         <h2 className="mt-5 text-display-3">Renewable energy in practice</h2>
         <p className="mt-4 max-w-prose">Explore three project scenarios and the decisions behind each design. Photographs illustrate the equipment and sites.</p>
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <ul className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
           {showcase.map(({ title, body, href, photo }, index) => (
-            <li key={href} className={`overflow-hidden rounded-xl border border-hairline bg-surface ${index === 0 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
-              <Link href={href} className="group block h-full">
-                <div className="relative aspect-[3/2] overflow-hidden lg:aspect-auto lg:h-64">
-                  <Image src={photo} alt="" fill sizes={index === 0 ? "(max-width: 1023px) 100vw, 42vw" : "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 30vw"} className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105" />
+            <li key={href} className={`overflow-hidden rounded-xl border border-hairline bg-surface ${index === 0 ? "lg:row-span-2" : ""}`}>
+              <Link href={href} className={`group grid h-full ${index === 0 ? "lg:grid-rows-[1fr_auto]" : "sm:grid-cols-2"}`}>
+                <div className="relative min-h-48">
+                  <Image src={photo} alt="" fill sizes="(max-width: 1023px) 100vw, 55vw" className="object-cover" />
                 </div>
                 <div className="p-6">
                   <h3 className="text-display-4 group-hover:text-accent">{title}</h3>
@@ -220,25 +213,14 @@ export default function HomePage() {
         <ButtonLink href={routes.projects} variant="secondary" className="mt-8">View all projects</ButtonLink>
       </Section>
 
-      <Section surface="light" label="System benefits" tight>
+      <Section surface="light" label="Why choose Vagus Energy" tight>
+        <Kicker>Why choose Vagus Energy</Kicker>
         <h2 className="mt-5 text-display-3">What a well-designed system does for you</h2>
         <ul className="mt-10 grid gap-6 md:grid-cols-2">
           {benefits.map(([title, body]) => (
             <li key={title} className="rounded-xl border border-hairline bg-surface p-6">
               <h3 className="text-display-4">{title}</h3>
               <p className="mt-3 text-body-sm">{body}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section surface="light" label="Why Australians choose Vagus Energy" tight>
-        <h2 className="text-display-3">Why Australians choose Vagus Energy</h2>
-        <ul className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {reasons.map(([title, body]) => (
-            <li key={title} className="border-t border-hairline pt-5">
-              <h3 className="text-display-4">{title}</h3>
-              <p className="mt-2 text-body-sm">{body}</p>
             </li>
           ))}
         </ul>

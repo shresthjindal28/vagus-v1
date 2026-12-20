@@ -129,6 +129,33 @@
   color-scheme: var(--base-scheme);
 }
 
+[data-theme="dark"] {
+  --base-bg: #102119;
+  --base-surface: var(--palette-green-ink);
+  --base-tint: #1c392a;
+  --base-ink: var(--palette-white);
+  --base-body: #d8ebdf;
+  --base-muted: var(--palette-green-light);
+  --base-accent: var(--palette-green-light);
+  --base-accent-hover: var(--palette-white);
+  --base-on-accent: var(--palette-green-ink);
+  --base-line: 255 255 255;
+  --base-nav-fill: rgb(16 33 25 / 0.92);
+  --base-scheme: dark;
+
+  --raised-bg: var(--base-bg);
+  --raised-surface: var(--base-surface);
+  --raised-tint: var(--base-tint);
+  --raised-ink: var(--base-ink);
+  --raised-body: var(--base-body);
+  --raised-muted: var(--base-muted);
+  --raised-accent: var(--base-accent);
+  --raised-accent-hover: var(--base-accent-hover);
+  --raised-on-accent: var(--base-on-accent);
+  --raised-line: var(--base-line);
+  --raised-scheme: dark;
+}
+
 [data-surface="light"],
 [data-surface="base"] {
   --v-bg: var(--base-bg);
@@ -346,6 +373,46 @@
     transform: translateY(0);
   }
 
+  .theme-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    color: var(--v-ink);
+    border: 1px solid var(--v-hairline);
+    border-radius: 999px;
+    background: transparent;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--v-accent);
+    background: color-mix(in srgb, var(--v-accent) 10%, transparent);
+  }
+
+  .theme-toggle__icon {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .theme-toggle__icon--moon {
+    position: absolute;
+  }
+
+  .theme-toggle[data-state="light"] .theme-toggle__icon--moon,
+  .theme-toggle[data-state="dark"] .theme-toggle__icon:not(.theme-toggle__icon--moon) {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+
+  .theme-toggle[data-state="dark"] .theme-toggle__icon--moon,
+  .theme-toggle[data-state="light"] .theme-toggle__icon:not(.theme-toggle__icon--moon) {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+
   .site-footer {
     --v-accent: var(--base-accent);
     --v-accent-hover: var(--base-accent-hover);
@@ -355,10 +422,16 @@
     padding: var(--spacing-section-tight) var(--container-margin) 28px;
     margin-top: auto;
     background: var(--palette-white);
-    border-top: 1px solid var(--v-hairline);
     color: var(--base-ink);
     color-scheme: light;
     overflow-wrap: anywhere;
+  }
+
+  [data-theme="dark"] .site-footer {
+    --v-on-accent: var(--base-on-accent);
+    --v-muted: var(--base-muted);
+    background: var(--base-bg);
+    color-scheme: dark;
   }
 
   .site-footer__invitation {
@@ -538,6 +611,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
+    min-height: 100svh;
     overflow: hidden;
   }
 
@@ -561,6 +635,10 @@
 
   .header-quote:is(:hover, :focus-visible)::before {
     opacity: 1;
+  }
+
+  [data-theme="dark"] .header-logo {
+    filter: brightness(0) invert(1);
   }
 
   .hero__inner {
@@ -621,33 +699,37 @@
   }
 
   .hero__line--accent {
-    color: var(--v-accent-hover);
+    color: var(--v-accent);
     font-style: italic;
     padding-left: clamp(1rem, 5vw, 5.5rem);
   }
 
   .hero__media {
-    position: relative;
-    height: clamp(15rem, 40vw, 36rem);
+    position: absolute;
+    inset: 0;
+    z-index: 0;
     overflow: hidden;
-    border-radius: 0.75rem;
+    isolation: isolate;
   }
 
   .hero__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    object-position: center 57%;
+    object-position: center;
+    filter: saturate(0.94) contrast(1.04);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .hero__image {
-      animation: hero-photo-in var(--duration-reveal) var(--ease) both;
-    }
-  }
-
-  @keyframes hero-photo-in {
-    from {
-      scale: 1.045;
-    }
+  .hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(90deg, rgb(9 27 19 / 0.58), rgb(9 27 19 / 0.42) 42%, transparent 80%),
+      linear-gradient(180deg, rgb(9 27 19 / 0.76) 10%, rgb(9 27 19 / 0.22) 45%, rgb(9 27 19 / 0.8) 95%);
   }
 
   .media-slot__overlay {
@@ -657,6 +739,10 @@
       rgb(255 255 255 / 0.58) 56%,
       rgb(255 255 255 / 0.72) 100%
     );
+  }
+
+  [data-theme="dark"] .media-slot__overlay {
+    background: linear-gradient(180deg, rgb(9 27 19 / 0.75), rgb(9 27 19 / 0.88));
   }
 
   .hero__base {

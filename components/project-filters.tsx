@@ -61,21 +61,17 @@ export function ProjectFilters({
           {visible.length} {visible.length === 1 ? "example" : "examples"}
         </p>
 
-        <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {visible.map((project, index) => (
-            <li key={project.slug} className={visible.length >= 3 && index % 3 === 0 ? "xl:col-span-2" : undefined}>
-              <Link href={routes.project(project.slug)} className="group block h-full overflow-hidden rounded-xl border border-hairline bg-surface">
-                <MediaSlot label={project.photoAlt} src={photos[project.photo]} alt={project.photoAlt} className="aspect-[3/2] border-0 xl:aspect-auto xl:h-60 motion-safe:[&_img]:transition-transform motion-safe:[&_img]:duration-500 motion-safe:group-hover:[&_img]:scale-105 motion-safe:group-focus-visible:[&_img]:scale-105" />
+        <ul className="grid gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
+          {visible.map((project) => (
+            <li key={project.slug}>
+              <Link href={routes.project(project.slug)} className="group block border border-hairline bg-surface">
+                <MediaSlot label={project.photoAlt} src={photos[project.photo]} alt={project.photoAlt} className="aspect-[4/3]" />
                 <div className="p-5">
                   <span className="mono-fact">{project.types.join(" · ")}</span>
                   <h3 className="mt-2 font-display text-display-4 text-ink group-hover:text-accent">
                     {project.name}
                   </h3>
                   <p className="mt-3 text-body-sm">{project.challenge}</p>
-                  <dl className="mt-4 border-t border-hairline pt-3 text-body-sm">
-                    <dt className="text-muted">{project.metrics[0].label}</dt>
-                    <dd className="text-ink">{project.metrics[0].value}</dd>
-                  </dl>
                   <span className="mt-5 block text-body-sm text-accent">Explore the scope <span aria-hidden="true">↗</span></span>
                 </div>
               </Link>
