@@ -51,67 +51,54 @@
 
 :root {
   --palette-white: #ffffff;
-  --palette-bone: #faf9f7;
-  --palette-cream: #f7f1e6;
-  --palette-ink: #111111;
-  --palette-graphite: #45443f;
-  --palette-stone: #7a7a74;
-  --palette-copper: #c26d39;
-  --palette-copper-deep: #a95b2c;
-  --palette-copper-aa: #b35f2c;
-  --palette-ember: #f08344;
-  --palette-ember-lift: #ff9a5e;
-
-  --palette-espresso: #141009;
-  --palette-espresso-raised: #1a150e;
-  --palette-espresso-tint: #211c15;
-  --palette-brass: #c4703a;
-  --palette-brass-bright: #d99257;
-  --palette-brass-lift: #e8a869;
-  --palette-cream-body: #cfc6b4;
-  --palette-cream-muted: #8a8172;
+  --palette-green-ink: #162e22;
+  --palette-green-body: #304c3a;
+  --palette-green-muted: #516f5c;
+  --palette-green: #1f6844;
+  --palette-green-deep: #174b33;
+  --palette-green-light: #b9ebcd;
 
   --base-bg: var(--palette-white);
   --base-surface: var(--palette-white);
   --base-tint: var(--palette-white);
-  --base-ink: var(--palette-ink);
-  --base-body: var(--palette-graphite);
-  --base-muted: var(--palette-stone);
-  --base-accent: var(--palette-copper-aa);
-  --base-accent-hover: var(--palette-copper-deep);
+  --base-ink: var(--palette-green-ink);
+  --base-body: var(--palette-green-body);
+  --base-muted: var(--palette-green-muted);
+  --base-accent: var(--palette-green);
+  --base-accent-hover: var(--palette-green-deep);
   --base-on-accent: var(--palette-white);
-  --base-line: 17 17 17;
+  --base-line: 22 46 34;
   --base-nav-fill: rgb(255 255 255 / 0.82);
   --base-scheme: light;
 
   --raised-bg: var(--base-bg);
   --raised-surface: var(--base-surface);
   --raised-tint: var(--palette-white);
-  --raised-ink: var(--palette-ink);
-  --raised-body: var(--palette-graphite);
-  --raised-muted: var(--palette-stone);
-  --raised-accent: var(--palette-copper-aa);
-  --raised-accent-hover: var(--palette-copper-deep);
+  --raised-ink: var(--palette-green-ink);
+  --raised-body: var(--palette-green-body);
+  --raised-muted: var(--palette-green-muted);
+  --raised-accent: var(--palette-green);
+  --raised-accent-hover: var(--palette-green-deep);
   --raised-on-accent: var(--palette-white);
-  --raised-line: 17 17 17;
+  --raised-line: 22 46 34;
   --raised-nav-fill: var(--base-nav-fill);
   --raised-scheme: light;
 
-  --contrast-bg: var(--palette-espresso);
-  --contrast-surface: var(--palette-espresso-raised);
-  --contrast-tint: var(--palette-espresso-tint);
-  --contrast-ink: var(--palette-cream);
-  --contrast-body: var(--palette-cream-body);
-  --contrast-muted: var(--palette-cream-muted);
-  --contrast-accent: var(--palette-ember);
-  --contrast-accent-hover: var(--palette-ember-lift);
-  --contrast-on-accent: var(--palette-espresso);
-  --contrast-line: 247 241 230;
-  --contrast-nav-fill: rgb(20 16 9 / 0.78);
+  --contrast-bg: var(--palette-green-ink);
+  --contrast-surface: var(--palette-green-deep);
+  --contrast-tint: var(--palette-green);
+  --contrast-ink: var(--palette-white);
+  --contrast-body: var(--palette-white);
+  --contrast-muted: var(--palette-green-light);
+  --contrast-accent: var(--palette-green-light);
+  --contrast-accent-hover: var(--palette-white);
+  --contrast-on-accent: var(--palette-green-ink);
+  --contrast-line: 255 255 255;
+  --contrast-nav-fill: rgb(22 46 34 / 0.78);
   --contrast-scheme: dark;
 
-  --v-shadow-menu: 0 24px 64px -24px rgb(17 17 17 / 0.28);
-  --v-shadow-dialog: 0 32px 80px -20px rgb(17 17 17 / 0.36);
+  --v-shadow-menu: 0 24px 64px -24px rgb(22 46 34 / 0.28);
+  --v-shadow-dialog: 0 32px 80px -20px rgb(22 46 34 / 0.36);
 
   --container-max: 1600px;
   --container-margin: 64px;
@@ -197,7 +184,7 @@
   --v-hairline-faint: rgb(var(--contrast-line) / 0.08);
   --v-hairline: rgb(var(--contrast-line) / 0.14);
   --v-hairline-strong: rgb(var(--contrast-line) / 0.24);
-  --v-scrim: rgb(12 10 7 / 0.62);
+  --v-scrim: rgb(22 46 34 / 0.62);
   --v-nav-fill: var(--contrast-nav-fill);
 
   color-scheme: var(--contrast-scheme);
@@ -360,16 +347,16 @@
   }
 
   .site-footer {
-    --v-accent: color-mix(in srgb, var(--palette-copper-deep), var(--palette-ink) 8%);
-    --v-accent-hover: color-mix(in srgb, var(--palette-copper-deep), var(--palette-ink) 20%);
+    --v-accent: var(--base-accent);
+    --v-accent-hover: var(--base-accent-hover);
     --v-on-accent: var(--palette-white);
-    --v-muted: var(--palette-graphite);
-    --v-hairline: rgb(26 26 26 / 0.14);
+    --v-muted: var(--palette-green-body);
+    --v-hairline: rgb(var(--base-line) / 0.14);
     padding: var(--spacing-section-tight) var(--container-margin) 28px;
     margin-top: auto;
     background: var(--palette-white);
     border-top: 1px solid var(--v-hairline);
-    color: #1a1a1a;
+    color: var(--base-ink);
     color-scheme: light;
     overflow-wrap: anywhere;
   }

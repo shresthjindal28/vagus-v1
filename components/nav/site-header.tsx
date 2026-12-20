@@ -199,7 +199,7 @@ export function SiteHeader() {
               href={routes.shop}
               className="hidden min-h-11 items-center text-body-sm text-muted hover:text-ink xl:flex"
             >
-              Shop ↗
+              Shop
             </Link>
             <Link
               href={routes.contact}
@@ -207,12 +207,12 @@ export function SiteHeader() {
                 track("cta_click", {
                   page: pathname,
                   section: "header",
-                  label: "Request a quote",
+                  label: site.consultationCta,
                 })
               }
               className="header-quote group relative isolate hidden min-h-12 items-center gap-2 overflow-hidden rounded-full border px-4 text-sm font-medium sm:inline-flex md:gap-4 md:px-7"
             >
-              Request a quote
+              {site.consultationCta}
               <span aria-hidden="true" className="text-lg">
                 →
               </span>

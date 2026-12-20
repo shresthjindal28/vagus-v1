@@ -26,7 +26,7 @@ export default function AboutPage() {
       <PageMasthead
         kicker="About"
         title="About Vagus Energy"
-        lead="We’re a Victorian renewable energy company designing, installing and supporting solar, battery storage and EV charging for homes and businesses."
+        lead="From Carlton, Victoria, we design, install and support solar, battery storage and EV charging for homes and businesses."
         imageSrc={photos.renewables}
       />
 
@@ -58,8 +58,8 @@ export default function AboutPage() {
       <Section surface="light" data-treatment="B" label="Our team">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="text-display-3">Our team</h2>
-            <h3 className="mt-6 text-display-4">Dushyant Singh, founder</h3>
+            <h2 className="text-display-3">Meet the team</h2>
+            <h3 className="mt-6 text-display-4">Dushyant Singh, Founder and Managing Director</h3>
             <p className="measure mt-3 text-body-sm">
               Dushyant’s background includes residential and business energy sales and operations. <a className="text-accent underline underline-offset-4" href="https://vagus.energy/about-us.html">Read the company profile</a>.
             </p>
@@ -73,9 +73,10 @@ export default function AboutPage() {
               Check retailer authorisation and approved seller status through the official registers. Ask us for the licence and accreditation details for the team assigned to your installation.
             </p>
             <ul className="mt-6 space-y-3 text-body">
-              <li><a className="text-accent underline underline-offset-4" href="https://www.solar.vic.gov.au/solar-homes-program-reporting-2025">2025 Solar Homes participation records</a></li>
+              <li><a className="text-accent underline underline-offset-4" href="https://www.solar.vic.gov.au/solar-homes-program-reporting">Solar Homes participation records</a></li>
               <li><a className="text-accent underline underline-offset-4" href="https://www.solar.vic.gov.au/retailers">Solar Victoria authorised retailer directory</a></li>
               <li><a className="text-accent underline underline-offset-4" href="https://www.newenergytech.org.au/find-an-approved-seller">New Energy Tech Approved Seller directory</a></li>
+              <li><a className="text-accent underline underline-offset-4" href="https://saaustralia.com.au/accreditation-status-check/">Check your installer’s Solar Accreditation Australia status</a></li>
             </ul>
           </div>
         </div>

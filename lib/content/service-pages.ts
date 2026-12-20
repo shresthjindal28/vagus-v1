@@ -67,7 +67,7 @@ const victoriaSolar = {
 };
 const batteryProgram = {
   label: "Cheaper Home Batteries Program · Australian Government",
-  href: "https://www.energy.gov.au/rebates/cheaper-home-batteries-program",
+  href: "https://www.dcceew.gov.au/energy/programs/cheaper-home-batteries",
 };
 const batteryLink = {
   label: "Explore battery storage",
@@ -118,7 +118,7 @@ export const servicePages: Readonly<Partial<Record<string, ServicePage>>> = {
         heading: "Our home solar process",
         ordered: true,
         items: [
-          { title: "Free consultation and bill review", body: "Share a recent bill and tell us about your household, goals and budget." },
+          { title: "Consultation and bill review", body: "Share a recent bill and tell us about your household, goals and budget." },
           { title: "Roof and switchboard assessment", body: "We assess your roof, shade, switchboard and meter, with a site visit where needed." },
           { title: "A clear proposal with payback", body: "Review the recommended system, expected generation, estimated savings, pricing and payback assumptions." },
           { title: "Installation and testing", body: "The installation team fits and tests the system on the agreed schedule." },
@@ -153,7 +153,7 @@ export const servicePages: Readonly<Partial<Record<string, ServicePage>>> = {
       { title: "Can I install solar if I am renting?", body: "You’ll need to speak to the owner first. We can prepare a proposal for them to consider." },
       { title: "Can I add panels or a battery later?", body: "Often, yes. Tell us what you may add so we can check equipment compatibility, roof space and network limits as part of the design." },
     ],
-    cta: { title: "Start your home solar journey", body: "Tell us about your home. We’ll work through the numbers with you and explain the options.", label: "Get my free solar quote" },
+    cta: { title: "Start your home solar journey", body: "Tell us about your home. We’ll work through the numbers with you and explain the options.", label: "Request a home solar quote" },
   },
   "commercial-solar": {
     title: "Commercial Solar Installation Australia",
@@ -255,8 +255,8 @@ export const servicePages: Readonly<Partial<Record<string, ServicePage>>> = {
       },
       {
         heading: "Incentives for batteries",
-        paragraphs: ["Eligibility can depend on your site, equipment and installation. We check the programs relevant to your project during the consultation and explain how any applicable incentive affects the proposed cost."],
-        links: [batteryProgram, { label: "Battery guidance · Solar Victoria", href: "https://www.solar.vic.gov.au/solar-battery-loan" }],
+        paragraphs: ["Check the Australian Government’s Cheaper Home Batteries Program for eligibility. Victoria’s Solar Homes battery loan has closed to new applicants. During the consultation we explain how any applicable incentive affects the proposed cost."],
+        links: [batteryProgram, { label: "Battery loan status · Solar Victoria", href: "https://www.solar.vic.gov.au/solar-battery-loan" }],
         checked: true,
       },
       {

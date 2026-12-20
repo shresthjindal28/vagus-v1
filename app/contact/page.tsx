@@ -102,7 +102,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
           </div>
           <div>
             <dt className="text-display-4">Which areas do you service?</dt>
-            <dd className="measure mt-3 text-body-sm">We’re based in Carlton, Victoria. Share your postcode so we can confirm availability for your location and project.</dd>
+            <dd className="measure mt-3 text-body-sm">We work across Melbourne and regional Victoria. Share your postcode so we can confirm availability for your location and project.</dd>
           </div>
         </dl>
       </Section>

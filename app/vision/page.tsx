@@ -51,7 +51,7 @@ export default function VisionPage() {
         kicker="Vision"
         title="A vision for an energy future that works for Australians"
         lead="Australia has abundant sunshine. We want more homes and businesses to put it to work with reliable, accessible renewable energy systems."
-        imageLabel="Solar panels on an Australian rooftop"
+        imageSrc={photos.renewables}
       />
 
       <Section surface="tint" data-treatment="C" label="What we believe">
@@ -68,7 +68,7 @@ export default function VisionPage() {
 
       <Section surface="light" data-treatment="B" label="Where we are heading">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <MediaSlot label="Technician working on a solar installation" className="aspect-[4/3]" />
+          <MediaSlot label="Solar installation" src={photos.installation} alt="A technician fitting a solar panel on a roof" className="aspect-[4/3] motion-safe:[&_img]:animate-[hero-photo-in_800ms_ease-out_both]" />
           <div>
             <h2 className="text-display-3">Where we are heading</h2>
             <ul className="mt-8 space-y-6">

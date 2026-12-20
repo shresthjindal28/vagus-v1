@@ -8,14 +8,16 @@ export const photos = {
   installation: "/photos/rooftop-installation.webp",
   inverter: "/photos/residential-inverter.webp",
   grid: "/photos/electrical-substation.webp",
+  gridBattery: "/photos/grid-battery-storage.webp",
   maintenance: "/photos/maintenance.webp",
   melbourne: "/photos/melbourne.webp",
 } as const;
 
 const photoSubjects: [RegExp, string][] = [
   [/charging|\bev\b|fleet|mobility/, photos.ev],
+  [/community energy|community batter/, photos.gridBattery],
   [/battery|batteries|storage|off-grid/, photos.battery],
-  [/grid|community energy|microgrid/, photos.grid],
+  [/grid|microgrid/, photos.grid],
   [/efficiency|monitoring|heat pump|hot water|inverter/, photos.inverter],
   [/maintenance|servicing/, photos.maintenance],
   [/install|commissioning|engineer|practice|technical/, photos.installation],

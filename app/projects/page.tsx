@@ -32,7 +32,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
         kicker="Projects"
         title="Renewable infrastructure for real-world sites"
         lead="Explore how different energy needs shape the design of solar, battery storage and EV charging systems."
-        imageSrc={photos.solar}
+        imageSrc={photos.commercial}
       />
 
       <ProjectFilters key={initialFilter} projects={projects} initialFilter={initialFilter} />
@@ -64,6 +64,16 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
             Map data from <a className="underline" href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-1-states-provinces/">Natural Earth</a>.
           </figcaption>
         </figure>
+      </Section>
+
+      <Section surface="light" label="What our customers say" tight>
+        <div className="flex flex-wrap items-end justify-between gap-6 border-t border-hairline pt-8">
+          <div>
+            <h2 className="text-display-3">What our customers say</h2>
+            <p className="mt-4 text-body">Read independent customer reviews of Vagus Energy’s installations and service.</p>
+          </div>
+          <ButtonLink href="https://www.productreview.com.au/listings/vagus-energy" variant="secondary">Read customer reviews</ButtonLink>
+        </div>
       </Section>
 
       <Section surface="light" data-treatment="C" label="Start a consultation">

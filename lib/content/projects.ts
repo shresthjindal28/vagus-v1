@@ -29,7 +29,7 @@ export interface Project {
   featured: boolean;
   hasBeforeAfter: boolean;
   types: ProjectType[];
-  photo: "residential" | "commercial" | "battery" | "ev" | "installation" | "solar" | "inverter";
+  photo: "residential" | "commercial" | "battery" | "ev" | "installation" | "solar" | "inverter" | "gridBattery";
   photoAlt: string;
   challenge: string;
   design: string;
@@ -115,8 +115,8 @@ export const projects: Project[] = [
     featured: true,
     hasBeforeAfter: false,
     types: ["Battery"],
-    photo: "battery",
-    photoAlt: "An installer working beside battery equipment",
+    photo: "gridBattery",
+    photoAlt: "Containerised batteries at an illustrative grid storage facility",
     challenge: "A neighbourhood with rooftop solar generation during the day and higher local demand after sunset.",
     design: "Assess local generation and demand, potential connection points and how the battery would charge and discharge.",
   },

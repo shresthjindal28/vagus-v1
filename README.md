@@ -50,5 +50,6 @@ The photos used in the site are stored in `public/photos`. They illustrate the t
 | `rooftop-installation.webp` | [Kindel Media, Pexels 9875411](https://www.pexels.com/photo/man-wearing-safety-glasses-and-gloves-holding-solar-panels-on-the-roof-9875411/) |
 | `residential-inverter.webp` | [Magda Ehlers, Pexels 37929911](https://www.pexels.com/photo/high-efficiency-residential-power-inverter-setup-37929911/) |
 | `electrical-substation.webp` | [Phil Evenden, Pexels 36358684](https://www.pexels.com/photo/high-voltage-electrical-substation-in-somerville-36358684/) |
+| `grid-battery-storage.webp` | [Sig. Chiocciola, Reid Gardner battery energy storage, Wikimedia Commons, CC0](https://commons.wikimedia.org/wiki/File:Reid_Gardner_BESS.jpg) |
 | `maintenance.webp` | [Trinh Trần, Pexels 14614266](https://www.pexels.com/photo/men-working-with-solar-panels-14614266/) |
 | `melbourne.webp` | [Nick English, Pexels 18198178](https://www.pexels.com/photo/cityscape-of-melbourne-18198178/) |

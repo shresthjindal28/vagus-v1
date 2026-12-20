@@ -181,7 +181,7 @@ function CoreServiceContent({
                 ))}
               </ul>
             ) : null}
-            {checked ? <p className="mt-6 text-body-sm">Official links checked <time dateTime="2026-12-12">12 December 2026</time>.</p> : null}
+            {checked ? <p className="mt-6 text-body-sm">Official links checked <time dateTime="2026-12-20">20 December 2026</time>.</p> : null}
           </Section>
         );
       })}

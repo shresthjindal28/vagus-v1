@@ -76,6 +76,14 @@ const benefits = [
   ["A system designed to last", "We plan for access, maintenance and future additions, with clear assumptions behind the design and payback."],
 ];
 
+const reasons = [
+  ["Energy sector experience", "Our team brings more than a decade of Australian energy sector experience."],
+  ["Engineering first", "We size the system from your electricity use, roof and plans for the site."],
+  ["Residential and commercial expertise", "Households, farms and businesses use power differently. We account for those patterns in the design."],
+  ["Transparent pricing and payback", "Your itemised proposal shows the assumptions behind estimated savings and payback."],
+  ["Victorian support and aftercare", "We explain how to monitor your system and what to do if you need support after installation."],
+];
+
 const questions = [
   ["How does solar work?", "Panels turn sunlight into electricity and an inverter makes it usable in your home or business. Surplus can charge a battery or be exported where permitted."],
   ["How much does solar cost?", "Cost depends on the equipment, system size, roof and electrical work. An itemised proposal sets out the price after a site and usage review."],
@@ -83,6 +91,7 @@ const questions = [
   ["Is a home battery worth it?", "It often depends on your evening usage, feed-in tariff, energy plan and eligibility for incentives. Comparing solar with and without storage helps you decide."],
   ["Do you install for businesses as well as homes?", "Yes. We design renewable energy systems around residential and commercial usage, with options for farms, workplaces and fleets."],
   ["What areas do you serve?", "We’re based in Carlton, Victoria. Share your postcode so we can confirm availability for your address or project."],
+  ["How do I know what size solar system I need?", "We look at how much electricity you use and when, how much suitable roof space you have, and what you plan to add, such as an EV or a heat pump."],
 ];
 
 export default function HomePage() {
@@ -126,17 +135,17 @@ export default function HomePage() {
       <Section surface="light" label="The Vagus story">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <Kicker>The Vagus story</Kicker>
-            <h2 className="mt-5 text-display-3">Australia has the sun. Make more of it.</h2>
+            <h2 className="text-display-3">Australia has the sun. Most systems don’t make the most of it.</h2>
             <p className="measure mt-6 text-lead">
-              A rooftop system starts with understanding when you use electricity and what
-              your site can generate. We use that data to design the right balance of panels,
-              an inverter and, where it makes sense, battery storage.
+              A roof can generate plenty of electricity while a home or business still buys most
+              of its power after dark. Shade, roof orientation and when you use electricity all
+              affect how much a system can save.
             </p>
+            <h3 className="mt-6 text-display-4">The Vagus story</h3>
             <p className="measure mt-4">
-              We started Vagus Energy because we believed energy should be engineered, not
-              assembled. That means clear proposals, realistic estimates and designs that can
-              adapt as you use more power.
+              We started Vagus Energy to design systems from the customer’s usage data. We
+              check what the site can generate, compare equipment and sizing options, and explain
+              the numbers before you choose a system.
             </p>
             <Link href={routes.about} className="mt-6 inline-block text-accent">About Vagus Energy →</Link>
           </div>
@@ -211,8 +220,7 @@ export default function HomePage() {
         <ButtonLink href={routes.projects} variant="secondary" className="mt-8">View all projects</ButtonLink>
       </Section>
 
-      <Section surface="light" label="Why choose Vagus Energy" tight>
-        <Kicker>Why choose Vagus Energy</Kicker>
+      <Section surface="light" label="System benefits" tight>
         <h2 className="mt-5 text-display-3">What a well-designed system does for you</h2>
         <ul className="mt-10 grid gap-6 md:grid-cols-2">
           {benefits.map(([title, body]) => (
@@ -224,8 +232,20 @@ export default function HomePage() {
         </ul>
       </Section>
 
+      <Section surface="light" label="Why Australians choose Vagus Energy" tight>
+        <h2 className="text-display-3">Why Australians choose Vagus Energy</h2>
+        <ul className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {reasons.map(([title, body]) => (
+            <li key={title} className="border-t border-hairline pt-5">
+              <h3 className="text-display-4">{title}</h3>
+              <p className="mt-2 text-body-sm">{body}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       <Section surface="light" label="Common questions" tight>
-        <h2 className="text-display-3">Common questions about solar and batteries</h2>
+        <h2 className="text-display-3">Common questions about solar and batteries in Australia</h2>
         <div className="mt-8 divide-y divide-hairline border-y border-hairline">
           {questions.map(([question, answer]) => (
             <details key={question} className="py-5">
@@ -234,7 +254,7 @@ export default function HomePage() {
             </details>
           ))}
         </div>
-        <Link href={routes.resources} className="mt-6 inline-block text-accent">Explore resources and incentives →</Link>
+        <Link href={`${routes.resources}#incentives`} className="mt-6 inline-block text-accent">Check current solar and battery incentives →</Link>
       </Section>
 
       <Section surface="light" label="Start a consultation" tight>

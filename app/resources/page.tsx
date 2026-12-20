@@ -46,9 +46,10 @@ const incentives = [
   },
   {
     title: "Victorian solar and battery programs",
-    body: "Use Solar Victoria to check eligibility for the Victorian solar panel rebate. Check the separate Australian Government program for battery support and the rules that apply to your installation.",
+    body: "Check Solar Victoria for the solar panel rebate. Victoria’s Solar Homes battery loan has closed to new applicants. Check the federal Cheaper Home Batteries Program for current battery support.",
     sources: [
       { label: "Solar Victoria solar panel rebate", href: "https://www.solar.vic.gov.au/solar-panel-rebate" },
+      { label: "Solar Victoria battery loan status", href: "https://www.solar.vic.gov.au/solar-battery-loan" },
       { label: "Cheaper Home Batteries Program", href: "https://www.dcceew.gov.au/energy/programs/cheaper-home-batteries" },
     ],
   },
@@ -56,8 +57,8 @@ const incentives = [
     title: "Tax treatment of business solar",
     body: "Ask your tax adviser which depreciation or capital allowance rules apply to your business, how the system is owned and how it will be used.",
     sources: [{
-      label: "Australian Taxation Office guide to depreciating assets",
-      href: "https://www.ato.gov.au/law/view/document?docid=SAV%2FDEPRECIATING",
+      label: "Australian Taxation Office general depreciation rules",
+      href: "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/depreciation-and-capital-expenses-and-allowances/general-depreciation-rules-capital-allowances",
     }],
   },
 ];
@@ -78,6 +79,38 @@ const faqs = [
   {
     question: "How does a solar battery work?",
     answer: "A battery stores electricity from solar generation for use later, such as after sunset. If you want power during an outage, you need a system designed and wired for backup.",
+  },
+  {
+    question: "How long does commercial solar take to pay back?",
+    answer: "Payback depends on the upfront cost, how much generation the site uses directly, electricity tariffs and export credits. Ask for a site-specific estimate with the assumptions shown.",
+  },
+  {
+    question: "Is solar worth it for farms?",
+    answer: "Compare when pumps, refrigeration and processing equipment run with when the array would generate. Seasonal demand, site access and grid export limits can affect the return.",
+  },
+  {
+    question: "How do batteries reduce demand charges?",
+    answer: "On tariffs with a demand charge, a battery can discharge while a site’s load is high. The benefit depends on how the tariff measures demand and whether the battery can cover the relevant peaks.",
+  },
+  {
+    question: "How do I install EV charging at work?",
+    answer: "Start with how many vehicles need to charge, how long they’re parked and what spare capacity the site has. Ask a licensed electrician to assess the supply and discuss scheduling and load management.",
+  },
+  {
+    question: "How do I choose a solar installer in Australia?",
+    answer: "Compare itemised quotes, equipment and warranties. Ask who will install the system and check their electrical licence and Solar Accreditation Australia accreditation.",
+  },
+  {
+    question: "Do solar panels need cleaning?",
+    answer: "Cleaning and service needs depend on where the panels are and what accumulates on them. Follow the maintenance schedule from your installer and arrange professional help for roof or electrical work.",
+  },
+  {
+    question: "Does solar affect home insurance?",
+    answer: "Ask your insurer how it treats panels, inverters and batteries. Check whether you need to update your policy or the amount you insure the property for.",
+  },
+  {
+    question: "How long does solar grid approval take?",
+    answer: "Timing depends on your distributor, the proposed system and any export or network constraints. Ask who is lodging the application and when approval is needed for your installation.",
   },
 ];
 
@@ -117,7 +150,7 @@ export default function ResourcesPage() {
         </ul>
       </Section>
 
-      <Section surface="light" data-treatment="C" label="Rebates and incentives explained">
+      <Section surface="light" id="incentives" className="scroll-mt-nav" data-treatment="C" label="Rebates and incentives explained">
         <h2 className="text-display-3">Rebates and incentives explained</h2>
         <ul className="mt-10 grid gap-8 lg:grid-cols-3">
           {incentives.map((incentive) => (
@@ -134,6 +167,7 @@ export default function ResourcesPage() {
             </li>
           ))}
         </ul>
+        <p className="mt-6 text-body-sm">Official links checked <time dateTime="2026-12-20">20 December 2026</time>.</p>
       </Section>
 
       <Section surface="tint" data-treatment="C" label="Frequently asked questions">
