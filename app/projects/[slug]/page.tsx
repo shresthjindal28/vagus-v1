@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <p className="mono-fact mt-5">{project.types.join(" · ")}</p>
           </div>
           <figure>
-            <MediaSlot label={project.photoAlt} src={photos[project.photo]} className="aspect-[4/3]" />
+            <MediaSlot label={project.photoAlt} src={photos[project.photo]} alt={project.photoAlt} className="aspect-[4/3]" />
             <figcaption className="mt-3 text-body-sm">Illustrative photograph</figcaption>
           </figure>
         </div>

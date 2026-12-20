@@ -45,15 +45,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-AU"
       data-surface="light"
-      suppressHydrationWarning
       className={`${instrumentSerif.variable} ${manrope.variable} ${plexMono.variable} h-full`}
     >
       <body className="flex min-h-full flex-col">
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{document.documentElement.dataset.theme=localStorage.getItem("vagus-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}})()`,
-          }}
-        />
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}

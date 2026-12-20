@@ -88,22 +88,11 @@ const questions = [
 export default function HomePage() {
   return (
     <>
-      <section className="hero" data-surface="contrast">
-        <div className="hero__media">
-          <Image
-            src={photos.solar}
-            alt=""
-            width={2200}
-            height={1469}
-            sizes="100vw"
-            fetchPriority="high"
-            className="hero__image"
-          />
-        </div>
+      <section className="hero" data-surface="light">
         <div className="container-grid hero__inner">
           <div className="hero__top">
             <span className="hero__eyebrow">Victoria, Australia</span>
-            <span className="hero__index">01 / Renewable infrastructure</span>
+            <span className="hero__index">Renewable infrastructure</span>
           </div>
           <div className="hero__main">
             <h1 className="hero__title">
@@ -120,6 +109,16 @@ export default function HomePage() {
               <ButtonLink href={routes.contact} size="lg">{site.consultationCta}</ButtonLink>
               <ButtonLink href={routes.projects} size="lg" variant="secondary">See our projects</ButtonLink>
             </div>
+          </div>
+          <div className="hero__media">
+            <Image
+              src={photos.solar}
+              alt="Rows of solar panels across a valley"
+              fill
+              sizes="(max-width: 1664px) 100vw, 1600px"
+              fetchPriority="high"
+              className="hero__image"
+            />
           </div>
         </div>
       </section>
@@ -141,13 +140,13 @@ export default function HomePage() {
             </p>
             <Link href={routes.about} className="mt-6 inline-block text-accent">About Vagus Energy →</Link>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-hairline">
             <Image
               src={photos.inverter}
               alt="Wall-mounted residential inverter and electrical equipment"
               fill
               sizes="(max-width: 1023px) 100vw, 50vw"
-              className="object-cover"
+              className="object-contain"
             />
           </div>
         </div>
@@ -194,12 +193,12 @@ export default function HomePage() {
         <Kicker>Project showcase</Kicker>
         <h2 className="mt-5 text-display-3">Renewable energy in practice</h2>
         <p className="mt-4 max-w-prose">Explore three project scenarios and the decisions behind each design. Photographs illustrate the equipment and sites.</p>
-        <ul className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           {showcase.map(({ title, body, href, photo }, index) => (
-            <li key={href} className={`overflow-hidden rounded-xl border border-hairline bg-surface ${index === 0 ? "lg:row-span-2" : ""}`}>
-              <Link href={href} className={`group grid h-full ${index === 0 ? "lg:grid-rows-[1fr_auto]" : "sm:grid-cols-2"}`}>
-                <div className="relative min-h-48">
-                  <Image src={photo} alt="" fill sizes="(max-width: 1023px) 100vw, 55vw" className="object-cover" />
+            <li key={href} className={`overflow-hidden rounded-xl border border-hairline bg-surface ${index === 0 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
+              <Link href={href} className="group block h-full">
+                <div className="relative aspect-[3/2] overflow-hidden lg:aspect-auto lg:h-64">
+                  <Image src={photo} alt="" fill sizes={index === 0 ? "(max-width: 1023px) 100vw, 42vw" : "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 30vw"} className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105" />
                 </div>
                 <div className="p-6">
                   <h3 className="text-display-4 group-hover:text-accent">{title}</h3>

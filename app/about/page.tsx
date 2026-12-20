@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { photos } from "@/lib/content/media";
 import { site } from "@/lib/content/site";
 import { routes, contactWithContext } from "@/lib/routes";
 import { ButtonLink } from "@/components/ui/button";
@@ -26,7 +27,7 @@ export default function AboutPage() {
         kicker="About"
         title="About Vagus Energy"
         lead="We’re a Victorian renewable energy company designing, installing and supporting solar, battery storage and EV charging for homes and businesses."
-        imageLabel="Solar panels on a commercial rooftop"
+        imageSrc={photos.renewables}
       />
 
       <Section surface="light" data-treatment="B" label="Our story">
@@ -38,7 +39,7 @@ export default function AboutPage() {
               <p>Today we apply that approach to solar, storage and charging, from the first conversation through to installation and support.</p>
             </div>
           </div>
-          <MediaSlot label="Technician working on a solar installation" className="aspect-[4/3]" />
+          <MediaSlot label="Solar installation" src={photos.maintenance} alt="Technicians servicing a rooftop solar array" className="aspect-[4/3]" />
         </div>
       </Section>
 

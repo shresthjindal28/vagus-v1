@@ -52,7 +52,6 @@
 :root {
   --palette-white: #ffffff;
   --palette-bone: #faf9f7;
-  --palette-sand: #f5ede4;
   --palette-cream: #f7f1e6;
   --palette-ink: #111111;
   --palette-graphite: #45443f;
@@ -73,8 +72,8 @@
   --palette-cream-muted: #8a8172;
 
   --base-bg: var(--palette-white);
-  --base-surface: var(--palette-sand);
-  --base-tint: var(--palette-sand);
+  --base-surface: var(--palette-white);
+  --base-tint: var(--palette-white);
   --base-ink: var(--palette-ink);
   --base-body: var(--palette-graphite);
   --base-muted: var(--palette-stone);
@@ -87,7 +86,7 @@
 
   --raised-bg: var(--base-bg);
   --raised-surface: var(--base-surface);
-  --raised-tint: #efe4d6;
+  --raised-tint: var(--palette-white);
   --raised-ink: var(--palette-ink);
   --raised-body: var(--palette-graphite);
   --raised-muted: var(--palette-stone);
@@ -95,7 +94,7 @@
   --raised-accent-hover: var(--palette-copper-deep);
   --raised-on-accent: var(--palette-white);
   --raised-line: 17 17 17;
-  --raised-nav-fill: rgb(245 237 228 / 0.86);
+  --raised-nav-fill: var(--base-nav-fill);
   --raised-scheme: light;
 
   --contrast-bg: var(--palette-espresso);
@@ -141,42 +140,6 @@
   --hit-target: 44px;
 
   color-scheme: var(--base-scheme);
-}
-
-[data-theme="dark"] {
-  --base-bg: var(--palette-espresso);
-  --base-surface: var(--palette-espresso-raised);
-  --base-tint: var(--palette-espresso-tint);
-  --base-ink: var(--palette-cream);
-  --base-body: var(--palette-cream-body);
-  --base-muted: var(--palette-cream-muted);
-  --base-accent: var(--palette-ember);
-  --base-accent-hover: var(--palette-ember-lift);
-  --base-on-accent: var(--palette-espresso);
-  --base-line: 247 241 230;
-  --base-nav-fill: rgb(20 16 9 / 0.78);
-  --base-scheme: dark;
-
-  --raised-bg: var(--palette-espresso-raised);
-  --raised-surface: var(--palette-espresso-tint);
-  --raised-tint: #2a231a;
-  --raised-ink: var(--palette-cream);
-  --raised-body: var(--palette-cream-body);
-  --raised-muted: var(--palette-cream-muted);
-  --raised-accent: var(--palette-ember);
-  --raised-accent-hover: var(--palette-ember-lift);
-  --raised-on-accent: var(--palette-espresso);
-  --raised-line: 247 241 230;
-  --raised-nav-fill: rgb(26 21 14 / 0.82);
-  --raised-scheme: dark;
-
-  --contrast-bg: #0c0a07;
-  --contrast-surface: var(--palette-espresso);
-  --contrast-tint: var(--palette-espresso-raised);
-  --contrast-nav-fill: rgb(12 10 7 / 0.8);
-
-  --v-shadow-menu: 0 24px 64px -24px rgb(0 0 0 / 0.64);
-  --v-shadow-dialog: 0 32px 80px -20px rgb(0 0 0 / 0.72);
 }
 
 [data-surface="light"],
@@ -396,50 +359,6 @@
     transform: translateY(0);
   }
 
-  .theme-toggle {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    flex-shrink: 0;
-    color: var(--v-ink);
-    border: 1px solid var(--v-hairline);
-    border-radius: 999px;
-    background: transparent;
-  }
-
-  .theme-toggle:hover {
-    border-color: var(--v-accent);
-    background: color-mix(in srgb, var(--v-accent) 10%, transparent);
-  }
-
-  .theme-toggle__track {
-    display: none;
-  }
-
-  .theme-toggle__icon {
-    width: 1.05rem;
-    height: 1.05rem;
-  }
-
-  .theme-toggle__icon--moon {
-    position: absolute;
-  }
-
-  .theme-toggle[data-state="light"] .theme-toggle__icon--moon,
-  .theme-toggle[data-state="dark"] .theme-toggle__icon:not(.theme-toggle__icon--moon) {
-    opacity: 0;
-    transform: rotate(-90deg) scale(0.6);
-  }
-
-  .theme-toggle[data-state="dark"] .theme-toggle__icon--moon,
-  .theme-toggle[data-state="light"] .theme-toggle__icon:not(.theme-toggle__icon--moon) {
-    opacity: 1;
-    transform: rotate(0) scale(1);
-  }
-
   .site-footer {
     --v-accent: color-mix(in srgb, var(--palette-copper-deep), var(--palette-ink) 8%);
     --v-accent-hover: color-mix(in srgb, var(--palette-copper-deep), var(--palette-ink) 20%);
@@ -448,21 +367,11 @@
     --v-hairline: rgb(26 26 26 / 0.14);
     padding: var(--spacing-section-tight) var(--container-margin) 28px;
     margin-top: auto;
-    background: var(--palette-cream);
+    background: var(--palette-white);
+    border-top: 1px solid var(--v-hairline);
     color: #1a1a1a;
     color-scheme: light;
     overflow-wrap: anywhere;
-  }
-
-  [data-theme="dark"] .site-footer {
-    --v-accent: var(--base-accent);
-    --v-accent-hover: var(--base-accent-hover);
-    --v-on-accent: var(--base-on-accent);
-    --v-muted: var(--base-muted);
-    --v-hairline: rgb(var(--base-line) / 0.14);
-    background: var(--base-bg);
-    color: var(--base-ink);
-    color-scheme: var(--base-scheme);
   }
 
   .site-footer__invitation {
@@ -642,7 +551,6 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    min-height: 100svh;
     overflow: hidden;
   }
 
@@ -666,10 +574,6 @@
 
   .header-quote:is(:hover, :focus-visible)::before {
     opacity: 1;
-  }
-
-  [data-theme="dark"] .header-logo {
-    filter: brightness(0) invert(1);
   }
 
   .hero__inner {
@@ -736,31 +640,27 @@
   }
 
   .hero__media {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
+    position: relative;
+    height: clamp(15rem, 40vw, 36rem);
     overflow: hidden;
-    isolation: isolate;
+    border-radius: 0.75rem;
   }
 
   .hero__image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
     object-fit: cover;
-    object-position: center;
-    filter: saturate(0.94) contrast(1.04);
+    object-position: center 57%;
   }
 
-  .hero__media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background:
-      linear-gradient(90deg, rgb(12 10 8 / 0.58), rgb(12 10 8 / 0.42) 42%, transparent 80%),
-      linear-gradient(180deg, rgb(12 10 8 / 0.76) 10%, rgb(12 10 8 / 0.22) 45%, rgb(12 10 8 / 0.8) 95%);
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__image {
+      animation: hero-photo-in var(--duration-reveal) var(--ease) both;
+    }
+  }
+
+  @keyframes hero-photo-in {
+    from {
+      scale: 1.045;
+    }
   }
 
   .media-slot__overlay {
@@ -769,15 +669,6 @@
       rgb(255 255 255 / 0.44) 0%,
       rgb(255 255 255 / 0.58) 56%,
       rgb(255 255 255 / 0.72) 100%
-    );
-  }
-
-  [data-theme="dark"] .media-slot__overlay {
-    background: linear-gradient(
-      180deg,
-      rgb(0 0 0 / 0.7) 0%,
-      rgb(0 0 0 / 0.78) 56%,
-      rgb(0 0 0 / 0.88) 100%
     );
   }
 

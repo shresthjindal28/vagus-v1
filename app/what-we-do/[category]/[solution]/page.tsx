@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { allSolutions, findSolution } from "@/lib/content/categories";
 import { projectsForSolution } from "@/lib/content/projects";
+import { photos } from "@/lib/content/media";
 import { servicePages } from "@/lib/content/service-pages";
 import { site } from "@/lib/content/site";
 import { routes, contactWithContext } from "@/lib/routes";
@@ -355,7 +356,7 @@ function OtherSolutionContent({ solution }: { solution: NonNullable<ReturnType<t
             {relatedProjects.map((project) => (
               <li key={project.slug}>
                 <Link href={routes.project(project.slug)} className="group block">
-                  <MediaSlot label={project.name} className="aspect-[4/3]" />
+                  <MediaSlot label={project.photoAlt} src={photos[project.photo]} alt={project.photoAlt} className="aspect-[4/3]" />
                   <span className="mt-4 block font-display text-display-4 text-ink group-hover:text-accent">
                     {project.name}
                   </span>

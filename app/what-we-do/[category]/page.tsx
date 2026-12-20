@@ -7,6 +7,7 @@ import {
   solutionsByTier,
 } from "@/lib/content/categories";
 import { projectsInCategory } from "@/lib/content/projects";
+import { photos } from "@/lib/content/media";
 import { site } from "@/lib/content/site";
 import { routes, contactWithContext } from "@/lib/routes";
 import { ButtonLink } from "@/components/ui/button";
@@ -214,7 +215,7 @@ export default async function CategoryPage({
             {projects.map((project) => (
               <li key={project.slug}>
                 <Link href={routes.project(project.slug)} className="group block">
-                  <MediaSlot label={project.name} className="aspect-[4/3]" />
+                  <MediaSlot label={project.photoAlt} src={photos[project.photo]} alt={project.photoAlt} className="aspect-[4/3]" />
                   <span className="mono-fact mt-4 block">
                     {project.industry} · Example scope
                   </span>

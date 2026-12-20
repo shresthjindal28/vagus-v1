@@ -41,12 +41,14 @@ The photos used in the site are stored in `public/photos`. They illustrate the t
 
 | Asset | Photo source |
 | --- | --- |
-| `solar.webp` | [Cristian Rojas, Pexels 8853536](https://www.pexels.com/photo/8853536/) |
-| `renewables.webp` | [Quang Nguyen Vinh, Pexels 35105432](https://www.pexels.com/photo/35105432/) |
-| `residential.webp` | [Pexels 8457868](https://www.pexels.com/photo/solar-panels-on-tiled-roofs-of-a-house-8457868/) |
-| `commercial.webp` | [Pexels 35691079](https://www.pexels.com/photo/aerial-view-of-rooftop-solar-panel-installation-35691079/) |
-| `battery.webp` | [Elite Power Group, Pexels 33751638](https://www.pexels.com/photo/technician-installing-solar-power-system-in-australia-33751638/) |
-| `ev.webp` | [Kindel Media, Pexels 9799999](https://www.pexels.com/photo/9799999/) |
-| `installation.webp` | [Elite Power Group, Pexels 33438229](https://www.pexels.com/photo/technician-installing-solar-inverter-in-australia-33438229/) |
-| `inverter.webp` | [Magda Ehlers, Pexels 37929911](https://www.pexels.com/photo/high-efficiency-residential-power-inverter-setup-37929911/) |
-| `grid.webp` | [Tu Nguyen, Pexels 19016904](https://www.pexels.com/photo/19016904/) |
+| `solar-farm-valley.webp` | [Quang Nguyen Vinh, Pexels 35105442](https://www.pexels.com/photo/vast-solar-panel-farm-in-scenic-landscape-35105442/) |
+| `solar-and-wind.webp` | [Quang Nguyen Vinh, Pexels 35105427](https://www.pexels.com/photo/renewable-energy-landscape-with-solar-panels-35105427/) |
+| `home-rooftop-solar.webp` | [Curtis Adams, Pexels 36777963](https://www.pexels.com/photo/modern-suburban-house-with-solar-panels-36777963/) |
+| `industrial-rooftop-solar.webp` | [Altaf Shah, Pexels 29512491](https://www.pexels.com/photo/aerial-view-of-solar-panels-on-industrial-rooftops-29512491/) |
+| `battery-installation.webp` | [Elite Power Group, Pexels 41346494](https://www.pexels.com/photo/technician-installing-solar-battery-system-outdoors-41346494/) |
+| `electric-car-charging.webp` | [Holiday Extras, Pexels 36405842](https://www.pexels.com/photo/charging-electric-vehicle-at-outdoor-station-36405842/) |
+| `rooftop-installation.webp` | [Kindel Media, Pexels 9875411](https://www.pexels.com/photo/man-wearing-safety-glasses-and-gloves-holding-solar-panels-on-the-roof-9875411/) |
+| `residential-inverter.webp` | [Magda Ehlers, Pexels 37929911](https://www.pexels.com/photo/high-efficiency-residential-power-inverter-setup-37929911/) |
+| `electrical-substation.webp` | [Phil Evenden, Pexels 36358684](https://www.pexels.com/photo/high-voltage-electrical-substation-in-somerville-36358684/) |
+| `maintenance.webp` | [Trinh Trần, Pexels 14614266](https://www.pexels.com/photo/men-working-with-solar-panels-14614266/) |
+| `melbourne.webp` | [Nick English, Pexels 18198178](https://www.pexels.com/photo/cityscape-of-melbourne-18198178/) |

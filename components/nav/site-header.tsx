@@ -8,7 +8,6 @@ import { primaryNav } from "@/lib/content/navigation";
 import { routes } from "@/lib/routes";
 import { site } from "@/lib/content/site";
 import { track } from "@/lib/analytics";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { MegaMenu } from "./mega-menu";
 import { MobileNav } from "./mobile-nav";
 
@@ -202,7 +201,6 @@ export function SiteHeader() {
             >
               Shop ↗
             </Link>
-            <ThemeToggle />
             <Link
               href={routes.contact}
               onClick={() =>
