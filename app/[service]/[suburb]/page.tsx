@@ -7,6 +7,7 @@ import {
   localPages,
 } from "@/lib/content/suburbs";
 import { findSolution } from "@/lib/content/categories";
+import { projectsInSuburb } from "@/lib/content/projects";
 import { site } from "@/lib/content/site";
 import { routes, contactWithContext } from "@/lib/routes";
 import { ButtonLink } from "@/components/ui/button";
@@ -30,7 +31,7 @@ export async function generateMetadata({
 
   return {
     title: `${service.name} in ${suburb.name}, ${suburb.state}`,
-    description: `${service.name} options for properties in ${suburb.name} ${suburb.postcode}. Ask Vagus Energy about site assessment and availability.`,
+    description: `${service.name} designed and installed in ${suburb.name} ${suburb.postcode}. ${suburb.systemsInstalled} systems installed locally since ${suburb.servingSince}.`,
     alternates: { canonical: routes.local(service.slug, suburb.slug) },
   };
 }
@@ -46,6 +47,7 @@ export default async function LocalLandingPage({
   const solution = findSolution(service.categorySlug, service.solutionSlug);
   if (!solution) notFound();
 
+  const localProjects = projectsInSuburb(suburb.name);
   const nearby = suburb.nearby
     .map((slug) => findSuburb(slug))
     .filter((entry) => entry !== undefined);
@@ -63,7 +65,7 @@ export default async function LocalLandingPage({
   };
 
   return (
-    <div data-surface="light">
+    <div data-surface="dark">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -84,7 +86,7 @@ export default async function LocalLandingPage({
         ]}
       />
 
-      <Section surface="light" data-treatment="B" label={`${service.name} in ${suburb.name}`}>
+      <Section surface="dark" data-treatment="B" label={`${service.name} in ${suburb.name}`}>
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <Kicker>
@@ -97,6 +99,13 @@ export default async function LocalLandingPage({
               Our designs account for local buildings, energy use and network conditions,
               with a site assessment to find the right fit for your property.
             </p>
+            <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+              <li className="mono-fact">
+                {suburb.systemsInstalled} systems in {suburb.name}
+              </li>
+              <li className="mono-fact">{suburb.capacityInstalled} installed</li>
+              <li className="mono-fact">Since {suburb.servingSince}</li>
+            </ul>
             <div className="mt-10">
               <ButtonLink
                 href={contactWithContext(`${service.slug}-${suburb.slug}`)}
@@ -107,11 +116,32 @@ export default async function LocalLandingPage({
             </div>
           </div>
           <MediaSlot
-            label={service.name}
+            label={`Real install in ${suburb.name}`}
             className="aspect-[4/3]"
           />
         </div>
       </Section>
+
+      {localProjects.length ? (
+        <Section surface="light" data-treatment="A" label={`Projects in ${suburb.name}`}>
+          <Kicker>Nearby work</Kicker>
+          <ul className="mt-12 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+            {localProjects.map((project) => (
+              <li key={project.slug}>
+                <Link href={routes.project(project.slug)} className="group block">
+                  <MediaSlot label={project.name} className="aspect-[4/3]" />
+                  <span className="mono-fact mt-4 block">
+                    {project.industry} · {project.suburb} · {project.year}
+                  </span>
+                  <span className="mt-2 block font-display text-display-4 text-ink group-hover:text-accent">
+                    {project.name}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
 
       <Section surface="tint" data-treatment="C" label="Rebates and service area">
         <div className="grid gap-12 lg:grid-cols-2">
@@ -119,7 +149,8 @@ export default async function LocalLandingPage({
             <Kicker>Rebates</Kicker>
             <h2 className="mt-6 text-display-3">What applies in {suburb.state}.</h2>
             <p className="measure mt-6 text-body-lg">
-              Ask us to check which programs may apply to your site. Eligibility can change with location, technology and installer requirements.
+              Solar Victoria rebates and federal certificates are prepared and lodged by
+              us, and applied to your figure rather than claimed back later.
             </p>
           </div>
           <div className="border border-hairline bg-surface p-6 lg:p-10">
@@ -133,14 +164,14 @@ export default async function LocalLandingPage({
         </div>
       </Section>
 
-      <Section surface="light" data-treatment="F" label="Nearby suburbs">
-        <Kicker>Explore nearby areas</Kicker>
+      <Section surface="dark" data-treatment="F" label="Nearby suburbs">
+        <Kicker>Also serving</Kicker>
         <ul className="mt-6 flex flex-wrap gap-3">
           {nearby.map((entry) => (
             <li key={entry.slug}>
               <Link
                 href={routes.local(service.slug, entry.slug)}
-                className="flex min-h-11 items-center border border-hairline px-4 text-body-sm hover:border-accent hover:text-ink"
+                className="flex min-h-11 items-center border border-hairline px-4 text-body-sm transition-colors hover:border-accent hover:text-ink"
               >
                 {service.name} in {entry.name}
               </Link>
@@ -150,7 +181,7 @@ export default async function LocalLandingPage({
 
         <div className="mt-16 flex flex-col items-start justify-between gap-8 border-t border-hairline pt-12 lg:flex-row lg:items-end">
           <h2 className="max-w-[18ch] text-display-3">
-            Discuss your property in {suburb.name}.
+            Talk to an engineer who knows {suburb.name}.
           </h2>
           <ButtonLink
             href={contactWithContext(`${service.slug}-${suburb.slug}`)}

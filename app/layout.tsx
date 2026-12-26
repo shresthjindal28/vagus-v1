@@ -51,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{document.documentElement.dataset.theme=localStorage.getItem("vagus-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}})()`,
+            __html: `(function(){try{var t=localStorage.getItem("vagus-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}})()`,
           }}
         />
         <SiteHeader />

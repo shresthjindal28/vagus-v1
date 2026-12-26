@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { projects, findProject } from "@/lib/content/projects";
-import { photos } from "@/lib/content/media";
 import { findSolution } from "@/lib/content/categories";
 import { site } from "@/lib/content/site";
 import { routes, contactWithContext } from "@/lib/routes";
@@ -23,8 +22,10 @@ export async function generateMetadata({
   if (!project) return {};
 
   return {
-    title: project.name,
-    description: `Illustrative project scope. ${project.design}`,
+    title: `${project.name} — ${project.industry}`,
+    description: `${project.industry} project in ${project.suburb}, ${project.year}. ${project.metrics
+      .map((metric) => `${metric.value} ${metric.label}`)
+      .join(", ")}.`,
     alternates: { canonical: routes.project(project.slug) },
   };
 }
@@ -44,8 +45,22 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
     })
     .filter((solution) => solution !== undefined);
 
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: project.name,
+    about: { "@type": "Place", name: `${project.suburb}, Victoria` },
+    datePublished: `${project.year}-01-01`,
+    publisher: { "@type": "Organization", name: site.name },
+  };
+
   return (
-    <div data-surface="light">
+    <div data-surface="dark">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+
       <Breadcrumbs
         trail={[
           { label: "Projects", href: routes.projects },
@@ -53,56 +68,69 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         ]}
       />
 
-      <Section surface="light" data-treatment="B" label={project.name}>
-        <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
-          <div>
-            <Kicker>Project example</Kicker>
-            <h1 className="mt-5 max-w-[20ch] text-display-2">{project.name}</h1>
-            <p className="mono-fact mt-5">{project.types.join(" · ")}</p>
-          </div>
-          <figure>
-            <MediaSlot label={project.photoAlt} src={photos[project.photo]} alt={project.photoAlt} className="aspect-[4/3]" />
-            <figcaption className="mt-3 text-body-sm">Illustrative photograph</figcaption>
-          </figure>
-        </div>
+      <Section surface="dark" data-treatment="B" label={project.name}>
+        <Kicker>
+          {project.industry} · {project.suburb} · {project.year}
+        </Kicker>
+        <h1 className="mt-8 max-w-[16ch] text-display-2">{project.name}</h1>
+        <ul className="mt-12 flex flex-wrap gap-12 border-t border-hairline pt-8">
+          {project.metrics.map((metric) => (
+            <li key={metric.label}>
+              <span className="block font-display text-display-3 text-ink">
+                {metric.value}
+              </span>
+              <span className="kicker mt-2 block">{metric.label}</span>
+            </li>
+          ))}
+        </ul>
       </Section>
 
-      <Section surface="tint" data-treatment="C" label="Example scope">
-        <div className="grid gap-8 md:grid-cols-2">
-          <div>
-            <h2 className="text-display-4">The challenge</h2>
-            <p className="mt-4 max-w-[58ch] text-body-lg">{project.challenge}</p>
-          </div>
-          <div>
-            <h2 className="text-display-4">What we would design</h2>
-            <p className="mt-4 max-w-[58ch] text-body-lg">{project.design}</p>
-          </div>
-        </div>
+      <section data-surface="dark" data-treatment="A">
+        <MediaSlot label={`${project.name} — full-bleed`} className="aspect-[21/9] w-full" />
+      </section>
 
-        {solutions.length > 0 && (
-          <div className="mt-12">
-            <h2 className="text-display-4">Related solutions</h2>
-            <ul className="mt-6 border-t border-hairline">
-              {solutions.map((solution) => (
-                <li key={solution.slug} className="border-b border-hairline">
-                  <Link
-                    href={routes.solution(solution.category.slug, solution.slug)}
-                    className="group flex min-h-14 items-center justify-between gap-4 py-4"
-                  >
-                    <span className="text-body-lg text-ink group-hover:text-accent">{solution.name}</span>
-                    <span className="text-accent" aria-hidden="true">↗</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+      {project.hasBeforeAfter ? (
+        <Section surface="light" data-treatment="D" label="Before and after">
+          <Kicker>Before / after</Kicker>
+          <h2 className="mt-6 max-w-[18ch] text-display-3">
+            The same position, twelve months apart.
+          </h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <figure>
+              <MediaSlot label="Before" className="aspect-[4/3]" />
+              <figcaption className="mono-fact mt-3">Before</figcaption>
+            </figure>
+            <figure>
+              <MediaSlot label="After" className="aspect-[4/3]" />
+              <figcaption className="mono-fact mt-3">After</figcaption>
+            </figure>
           </div>
-        )}
+        </Section>
+      ) : null}
+
+      <Section surface="tint" data-treatment="C" label="Systems installed">
+        <Kicker>Systems installed</Kicker>
+        <ul className="mt-10 border-t border-hairline">
+          {solutions.map((solution) => (
+            <li key={solution.slug} className="border-b border-hairline">
+              <Link
+                href={routes.solution(solution.category.slug, solution.slug)}
+                className="group flex min-h-14 flex-wrap items-center justify-between gap-4 py-4"
+              >
+                <span className="text-body-lg text-ink">{solution.name}</span>
+                <span className="mono-fact group-hover:text-accent">
+                  {solution.spec ?? "Detail"} →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
 
-      <Section surface="light" data-treatment="F" label="Discuss a similar project">
-        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+      <Section surface="dark" data-treatment="F" label="Discuss a similar project">
+        <div className="flex flex-col items-start justify-between gap-8 border-t border-hairline pt-12 lg:flex-row lg:items-end">
           <h2 className="max-w-[18ch] text-display-3">
-            Discuss a similar project
+            Discuss a similar project.
           </h2>
           <div className="flex flex-wrap gap-4">
             <ButtonLink href={contactWithContext(project.slug)} size="lg">

@@ -11,7 +11,7 @@ const recovery = [
 
 export default function NotFound() {
   return (
-    <div data-surface="light">
+    <div data-surface="dark">
       <section className="section pt-[calc(var(--nav-height)+64px)]">
         <Container>
           <Kicker>404</Kicker>
@@ -27,7 +27,7 @@ export default function NotFound() {
               <li key={item.href} className="border-b border-hairline">
                 <Link
                   href={item.href}
-                  className="flex min-h-16 items-center text-body-lg text-ink hover:text-accent"
+                  className="flex min-h-16 items-center text-body-lg text-ink transition-colors hover:text-accent"
                 >
                   {item.label}
                 </Link>

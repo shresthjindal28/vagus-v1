@@ -6,8 +6,8 @@ type Size = "md" | "lg";
 
 const base =
   "inline-flex items-center justify-center gap-2 font-sans font-medium tracking-tight " +
-  "min-h-[var(--hit-target)] rounded-sm " +
-  "disabled:pointer-events-none disabled:opacity-40";
+  "min-h-[var(--hit-target)] rounded-sm transition-colors duration-[var(--duration-micro)] " +
+  "ease-brand disabled:pointer-events-none disabled:opacity-40";
 
 const variants: Record<Variant, string> = {
   primary:

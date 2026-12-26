@@ -1,46 +1,33 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/content/site";
-import { photos } from "@/lib/content/media";
-import { contactWithContext, routes } from "@/lib/routes";
+import { contactWithContext } from "@/lib/routes";
 import { ButtonLink } from "@/components/ui/button";
-import { Section } from "@/components/ui/primitives";
+import { Kicker, Section } from "@/components/ui/primitives";
 import { PageMasthead } from "@/components/ui/page-masthead";
 import { MediaSlot } from "@/components/ui/media-slot";
 
 export const metadata: Metadata = {
-  title: { absolute: "Our Vision for Australia's Energy Future | Vagus Energy" },
+  title: "Vision",
   description:
-    "Vagus Energy believes in engineered, accessible renewable energy for every Australian home and business. Learn where we are heading.",
-  alternates: { canonical: routes.vision },
+    "The engineering philosophy behind Vagus Energy — why we design complete systems rather than sell individual products.",
+  alternates: { canonical: "/vision" },
 };
 
 const principles = [
   {
-    title: "Good engineering pays off",
-    body: "Good design starts with how a site uses power, what the roof can deliver and what the grid can accept. Those decisions shape how the system performs over its life.",
+    index: "01",
+    title: "Design to the load, not the catalogue",
+    body: "A system is drawn to a building's actual demand profile. The equipment list follows the design; it never leads it.",
   },
   {
-    title: "Every roof can do more",
-    body: "Homes, farms and factories can generate electricity where they use it. A well-sized system makes the most of the roof and the site's energy needs.",
+    index: "02",
+    title: "Accountability does not transfer",
+    body: "The engineer who designs a system stays with it through commissioning and into monitoring.",
   },
   {
-    title: "Energy independence builds resilience",
-    body: "Using your own solar power can reduce exposure to changes in electricity prices. A battery with the right backup setup can also keep selected circuits running during an outage.",
-  },
-];
-
-const priorities = [
-  {
-    title: "Smarter, connected energy",
-    body: "Solar panels, batteries and EV chargers can work together. Controls help decide when to use, store or charge with the power a site generates.",
-  },
-  {
-    title: "Stronger local communities",
-    body: "We want more schools, businesses and community organisations to have access to renewable energy that suits their sites and budgets.",
-  },
-  {
-    title: "Lower emissions, measured honestly",
-    body: "We aim to measure what systems generate and explain the assumptions behind any estimate of avoided emissions.",
+    index: "03",
+    title: "Measure, then claim",
+    body: "Performance figures on this site come from monitoring data on installed systems, not from modelling.",
   },
 ];
 
@@ -49,67 +36,47 @@ export default function VisionPage() {
     <>
       <PageMasthead
         kicker="Vision"
-        title="A vision for an energy future that works for Australians"
-        lead="Australia has abundant sunshine. We want more homes and businesses to put it to work with reliable, accessible renewable energy systems."
-        imageSrc={photos.renewables}
+        title="Infrastructure, not appliances."
+        lead="Australia is rebuilding its energy system one building at a time. That work deserves engineering discipline, not a sales funnel."
+        index="03 / Direction"
+        imageLabel="Renewable Energy"
       />
 
-      <Section surface="tint" data-treatment="C" label="What we believe">
-        <h2 className="text-display-3">What we believe</h2>
-        <ul className="mt-12 grid gap-8 lg:grid-cols-3">
+      <Section surface="tint" data-treatment="C" label="Principles">
+        <Kicker>Principles</Kicker>
+        <ol className="mt-12 grid gap-12 lg:grid-cols-3">
           {principles.map((principle) => (
-            <li key={principle.title} className="border-t border-hairline pt-6">
-              <h3 className="text-display-4">{principle.title}</h3>
+            <li key={principle.index}>
+              <span className="kicker">{principle.index}</span>
+              <h2 className="mt-4 text-display-4">{principle.title}</h2>
               <p className="mt-4 text-body-sm">{principle.body}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       </Section>
 
-      <Section surface="light" data-treatment="B" label="Where we are heading">
+      <Section surface="dark" data-treatment="B" label="Engineering practice">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <MediaSlot label="Solar installation" src={photos.installation} alt="A technician fitting a solar panel on a roof" className="aspect-[4/3]" />
+          <MediaSlot label="Engineering practice — real work, real sites" className="aspect-[4/3]" />
           <div>
-            <h2 className="text-display-3">Where we are heading</h2>
-            <ul className="mt-8 space-y-6">
-              {priorities.map((priority) => (
-                <li key={priority.title}>
-                  <h3 className="text-display-4">{priority.title}</h3>
-                  <p className="measure mt-2 text-body-sm">{priority.body}</p>
-                </li>
-              ))}
-            </ul>
+            <Kicker>Practice</Kicker>
+            <h2 className="mt-6 max-w-[16ch] text-display-3">
+              The whole system, or none of it.
+            </h2>
+            <p className="measure mt-6 text-body-lg">
+              Generation, storage, charging and control interact. Designed separately they
+              fight each other; designed together they compound. That is the entire
+              argument for how this company is organised.
+            </p>
           </div>
         </div>
       </Section>
 
-      <Section surface="light" label="How we use project data">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div>
-            <h2 className="text-display-3">What we measure on a project</h2>
-            <dl className="mt-8 divide-y divide-hairline border-y border-hairline">
-              <div className="py-4">
-                <dt className="text-body-lg text-ink">Energy use</dt>
-                <dd className="mt-1 text-body-sm">Bills and usage data show when the site needs the most power.</dd>
-              </div>
-              <div className="py-4">
-                <dt className="text-body-lg text-ink">Expected generation</dt>
-                <dd className="mt-1 text-body-sm">Roof orientation, shade and export limits inform the generation estimate.</dd>
-              </div>
-              <div className="py-4">
-                <dt className="text-body-lg text-ink">Performance after handover</dt>
-                <dd className="mt-1 text-body-sm">Monitoring shows what a system is generating and helps identify changes over time.</dd>
-              </div>
-            </dl>
-            <ButtonLink href={routes.projects} variant="secondary" className="mt-6">Explore project examples</ButtonLink>
-          </div>
-          <MediaSlot label="Commercial solar" src={photos.commercial} alt="Solar panel array on an industrial rooftop" className="aspect-[4/3]" />
-        </div>
-      </Section>
-
-      <Section surface="tint" data-treatment="F" label="Join the shift">
-        <h2 className="text-center text-display-2">Join the shift</h2>
-        <div className="mt-8 flex justify-center">
+      <Section surface="light" data-treatment="F" label="Start a consultation">
+        <p className="mx-auto max-w-[22ch] text-center font-display text-display-2 text-ink">
+          Engineered for what&rsquo;s next.
+        </p>
+        <div className="mt-12 flex justify-center">
           <ButtonLink href={contactWithContext("vision")} size="lg">
             {site.consultationCta}
           </ButtonLink>

@@ -28,6 +28,7 @@ export function SolutionSubBar({
       className="fixed inset-x-0 bottom-0 z-[80] border-t border-hairline md:top-[var(--nav-height-scrolled)] md:bottom-auto md:border-t-0 md:border-b"
       style={{
         transform: visible ? "none" : "translateY(100%)",
+        transition: "transform var(--duration-base) var(--ease)",
         backgroundColor: "var(--v-nav-fill)",
         backdropFilter: "saturate(180%) blur(20px)",
         WebkitBackdropFilter: "saturate(180%) blur(20px)",

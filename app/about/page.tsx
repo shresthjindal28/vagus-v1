@@ -1,90 +1,121 @@
+import Image from "next/image";
 import type { Metadata } from "next";
-import { photos } from "@/lib/content/media";
 import { site } from "@/lib/content/site";
 import { routes, contactWithContext } from "@/lib/routes";
 import { ButtonLink } from "@/components/ui/button";
-import { Section } from "@/components/ui/primitives";
+import { Kicker, Section } from "@/components/ui/primitives";
 import { PageMasthead } from "@/components/ui/page-masthead";
-import { MediaSlot } from "@/components/ui/media-slot";
 
 export const metadata: Metadata = {
-  title: { absolute: "About Vagus Energy | Victorian Renewable Energy Experts" },
+  title: "About",
   description:
-    "Vagus Energy is a Victorian renewable energy company designing and installing solar, battery storage and EV charging for homes and businesses.",
+    "Vagus Energy is a renewable-infrastructure engineering company operating across Victoria since 2014. NETCC Approved Seller and Solar Victoria Approved Retailer.",
   alternates: { canonical: routes.about },
 };
 
-const values = [
-  { title: "Craft", description: "We care how each system is designed, wired and finished." },
-  { title: "Honesty", description: "We explain the numbers behind a proposal, including the assumptions that affect savings and payback." },
-  { title: "Longevity", description: "We select equipment with long-term performance in mind and plan for servicing from the start." },
+const timeline = [
+  { year: "2014", event: "Founded in Victoria as an electrical engineering practice." },
+  { year: "2017", event: "First commercial rooftop array above 100 kWp." },
+  { year: "2020", event: "Storage and grid-integration division established." },
+  { year: "2023", event: "EV charging infrastructure added from driveway to depot." },
+  { year: "2026", event: "Community energy and precinct-scale projects." },
 ];
 
 export default function AboutPage() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: site.name,
+    url: site.url,
+    description: site.positioning,
+    areaServed: { "@type": "State", name: "Victoria, Australia" },
+    hasCredential: site.accreditations.map((item) => item.label),
+  };
+
   return (
     <>
-      <PageMasthead
-        kicker="About"
-        title="About Vagus Energy"
-        lead="From Carlton, Victoria, we design, install and support solar, battery storage and EV charging for homes and businesses."
-        imageSrc={photos.renewables}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <Section surface="light" data-treatment="B" label="Our story">
+      <PageMasthead
+        kicker="About"
+        title="Renewable energy, built by the people who deliver it."
+        lead="Since 2014, we’ve designed and delivered renewable energy systems across Victoria. From the first conversation to the final connection, we see the whole system."
+        index="02 / The practice"
+        imageSrc="/hero-renewable.png"
+      >
+        <ButtonLink href={contactWithContext("about")}>Start a project</ButtonLink>
+      </PageMasthead>
+
+      <Section surface="light" data-treatment="B" label="About Vagus Energy">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <h2 className="text-display-3">Our story</h2>
-            <div className="measure mt-6 space-y-4 text-body-lg">
-              <p>Vagus Energy began in Victoria with a simple idea. Every solar installation deserves careful design. That means understanding how you use electricity, what your site can support and what the investment is likely to return.</p>
-              <p>Today we apply that approach to solar, storage and charging, from the first conversation through to installation and support.</p>
-            </div>
+            <Kicker>About Vagus Energy</Kicker>
+            <h2 className="mt-6 text-display-3">One team, from design to installation.</h2>
+            <p className="measure mt-6 text-body-lg">
+              Our engineers and installation crews work as one team across solar, storage,
+              EV charging and grid integration. We make better energy practical for the
+              places we live and work.
+            </p>
           </div>
-          <MediaSlot label="Solar installation" src={photos.maintenance} alt="Technicians servicing a rooftop solar array" className="aspect-[4/3]" />
+          <div className="relative aspect-[4/3] overflow-hidden bg-surface">
+            <Image src="/hero-electrician.jpg" alt="Electrician working on an installation" fill sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover" />
+          </div>
         </div>
       </Section>
 
-      <Section surface="tint" data-treatment="C" label="What drives us">
-        <h2 className="text-display-3">What drives us</h2>
-        <ul className="mt-10 grid gap-8 md:grid-cols-3">
-          {values.map((value) => (
-            <li key={value.title} className="border-t border-hairline pt-6">
-              <h3 className="text-display-4">{value.title}</h3>
-              <p className="mt-3 text-body-sm">{value.description}</p>
+      <Section surface="dark" data-treatment="B" label="Why we exist">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div className="relative aspect-[4/3] overflow-hidden bg-surface">
+            <Image src="/hero-solar-homes.png" alt="Solar-powered homes in a green valley" fill sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover" />
+          </div>
+          <div>
+            <Kicker>Why we exist</Kicker>
+            <h2 className="mt-6 text-display-3">A better energy future takes more than good hardware.</h2>
+            <div className="measure mt-6 space-y-4 text-body-lg">
+              <p>Homes, businesses and communities need systems designed to work together and keep working long after installation.</p>
+              <p>We bring design, equipment and delivery under one roof with practical advice and a team that stays accountable from start to finish.</p>
+            </div>
+            <ButtonLink href={routes.vision} className="mt-8" variant="secondary">How we think</ButtonLink>
+          </div>
+        </div>
+      </Section>
+
+      <Section surface="tint" data-treatment="C" label="Accreditation">
+        <Kicker>Accreditation</Kicker>
+        <h2 className="mt-6 max-w-[18ch] text-display-3">Current, verifiable, listed.</h2>
+        <ul className="mt-12 grid gap-8 md:grid-cols-3">
+          {site.accreditations.map((item) => (
+            <li key={item.label} className="border-t border-hairline pt-6">
+              <span className="block text-body-lg text-ink">{item.label}</span>
+              {item.number ? (
+                <span className="mono-fact mt-2 block">{item.number}</span>
+              ) : null}
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section surface="light" data-treatment="B" label="Our team">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="text-display-3">Meet the team</h2>
-            <h3 className="mt-6 text-display-4">Dushyant Singh, Founder and Managing Director</h3>
-            <p className="measure mt-3 text-body-sm">
-              Dushyant’s background includes residential and business energy sales and operations. <a className="text-accent underline underline-offset-4" href="https://vagus.energy/about-us.html">Read the company profile</a>.
-            </p>
-            <p className="measure mt-6 text-body-lg">
-              The enquiries team helps you work through your options. Design and technical staff develop the system, operations coordinates installation, and accounts helps with billing.
-            </p>
-          </div>
-          <div>
-            <h2 className="text-display-3">Accreditations and memberships</h2>
-            <p className="measure mt-6 text-body-lg">
-              Check retailer authorisation and approved seller status through the official registers. Ask us for the licence and accreditation details for the team assigned to your installation.
-            </p>
-            <ul className="mt-6 space-y-3 text-body">
-              <li><a className="text-accent underline underline-offset-4" href="https://www.solar.vic.gov.au/solar-homes-program-reporting">Solar Homes participation records</a></li>
-              <li><a className="text-accent underline underline-offset-4" href="https://www.solar.vic.gov.au/retailers">Solar Victoria authorised retailer directory</a></li>
-              <li><a className="text-accent underline underline-offset-4" href="https://www.newenergytech.org.au/find-an-approved-seller">New Energy Tech Approved Seller directory</a></li>
-              <li><a className="text-accent underline underline-offset-4" href="https://saaustralia.com.au/accreditation-status-check/">Check your installer’s Solar Accreditation Australia status</a></li>
-            </ul>
-          </div>
-        </div>
+      <Section surface="light" data-treatment="A" label="Timeline">
+        <Kicker>Timeline</Kicker>
+        <ol className="mt-12 border-t border-hairline">
+          {timeline.map((entry) => (
+            <li
+              key={entry.year}
+              className="flex flex-wrap gap-x-12 gap-y-2 border-b border-hairline py-6"
+            >
+              <span className="mono-fact w-16 shrink-0">{entry.year}</span>
+              <span className="text-body-lg text-ink">{entry.event}</span>
+            </li>
+          ))}
+        </ol>
       </Section>
 
-      <Section surface="tint" data-treatment="F" label="Work with us">
+      <Section surface="dark" data-treatment="F" label="Start a consultation">
         <div className="flex flex-col items-start justify-between gap-8 border-t border-hairline pt-12 lg:flex-row lg:items-end">
-          <h2 className="text-display-3">Work with us</h2>
+          <h2 className="max-w-[16ch] text-display-3">Work with our engineers.</h2>
           <div className="flex flex-wrap gap-4">
             <ButtonLink href={contactWithContext("about")} size="lg">
               {site.consultationCta}

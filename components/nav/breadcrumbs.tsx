@@ -35,7 +35,7 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
                 </span>
               ) : (
                 <>
-                  <Link href={crumb.href} className="kicker hover:text-ink">
+                  <Link href={crumb.href} className="kicker transition-colors hover:text-ink">
                     {crumb.label}
                   </Link>
                   <span className="kicker" aria-hidden="true">

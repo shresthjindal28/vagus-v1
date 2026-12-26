@@ -31,6 +31,9 @@ export interface Suburb {
   name: string;
   postcode: string;
   state: string;
+  systemsInstalled: number;
+  capacityInstalled: string;
+  servingSince: number;
   nearby: string[];
 }
 
@@ -40,6 +43,9 @@ export const suburbs: Suburb[] = [
     name: "Brighton",
     postcode: "3186",
     state: "VIC",
+    systemsInstalled: 14,
+    capacityInstalled: "186 kW",
+    servingSince: 2018,
     nearby: ["kew", "geelong"],
   },
   {
@@ -47,6 +53,9 @@ export const suburbs: Suburb[] = [
     name: "Kew",
     postcode: "3101",
     state: "VIC",
+    systemsInstalled: 22,
+    capacityInstalled: "241 kW",
+    servingSince: 2016,
     nearby: ["brighton", "bendigo"],
   },
   {
@@ -54,6 +63,9 @@ export const suburbs: Suburb[] = [
     name: "Geelong",
     postcode: "3220",
     state: "VIC",
+    systemsInstalled: 31,
+    capacityInstalled: "412 kW",
+    servingSince: 2015,
     nearby: ["brighton", "bendigo"],
   },
   {
@@ -61,6 +73,9 @@ export const suburbs: Suburb[] = [
     name: "Bendigo",
     postcode: "3550",
     state: "VIC",
+    systemsInstalled: 18,
+    capacityInstalled: "298 kW",
+    servingSince: 2019,
     nearby: ["geelong", "kew"],
   },
 ];

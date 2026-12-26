@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { megaMenuModel, primaryNav } from "@/lib/content/navigation";
-import { site } from "@/lib/content/site";
 import { routes } from "@/lib/routes";
 import { track } from "@/lib/analytics";
 import { ButtonLink } from "@/components/ui/button";
@@ -145,6 +144,7 @@ export function MobileNav({
                       aria-hidden="true"
                       style={{
                         transform: isOpen ? "rotate(180deg)" : "none",
+                        transition: "transform var(--duration-micro) var(--ease)",
                       }}
                     >
                       <path
@@ -196,14 +196,14 @@ export function MobileNav({
             href={routes.contact}
             size="lg"
             onClick={() => {
-              track("cta_click", { page: "mobile_sheet", label: site.consultationCta });
+              track("cta_click", { page: "mobile_sheet", label: "Request a quote" });
               onClose();
             }}
           >
-            {site.consultationCta}
+            Request a quote
           </ButtonLink>
           <ButtonLink href={routes.shop} variant="secondary" size="lg" onClick={onClose}>
-            Shop
+            Shop ↗
           </ButtonLink>
         </div>
       </div>

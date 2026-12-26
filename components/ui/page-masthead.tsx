@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { photoFor } from "@/lib/content/media";
+import { dummyImage } from "@/lib/content/media";
 import { Container } from "./primitives";
 
 export function PageMasthead({
@@ -21,7 +21,9 @@ export function PageMasthead({
   children?: ReactNode;
 }) {
   return (
-    <header className="masthead" data-surface="light">
+    <header className="masthead" data-surface="dark">
+      <div className="masthead__glow" aria-hidden="true" />
+
       <Container>
         <div className="masthead__rail">
           <span className="masthead__kicker">{kicker}</span>
@@ -37,7 +39,7 @@ export function PageMasthead({
 
           <div className="masthead__media">
             <Image
-              src={imageSrc ?? photoFor(imageLabel ?? title)}
+              src={imageSrc ?? dummyImage(imageLabel ?? title)}
               alt=""
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"

@@ -1,259 +1,388 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { photos } from "@/lib/content/media";
+import { categories, mostRequested } from "@/lib/content/categories";
+import { featuredProjects } from "@/lib/content/projects";
 import { site } from "@/lib/content/site";
-import { routes } from "@/lib/routes";
+import { dummyImage } from "@/lib/content/media";
+import { routes, contactWithContext } from "@/lib/routes";
 import { ButtonLink } from "@/components/ui/button";
-import { Kicker, Section } from "@/components/ui/primitives";
+import { Container, Kicker, Section, TierBadge } from "@/components/ui/primitives";
+import { MediaSlot } from "@/components/ui/media-slot";
 
 export const metadata: Metadata = {
-  title: { absolute: "Vagus Energy | Solar, Battery & Renewable Energy Victoria" },
+  title: "Renewable infrastructure engineering — Victoria",
   description:
-    "Vagus Energy designs solar, battery and EV charging systems around the way Australian homes, farms and businesses use power.",
-  alternates: { canonical: routes.home },
+    "Vagus Energy designs complete energy systems — solar, storage, EV charging, heat pumps and grid integration — as one instrument.",
 };
 
-const solutions = [
+const howWeWork = [
   {
-    title: "Home solar and battery",
-    body: "Lower your bills and gain more control with a system sized around your household.",
-    href: routes.solution("renewable-energy", "residential-solar"),
-    photo: photos.residential,
+    index: "01",
+    title: "Engineering-led design",
+    body: "Every system is drawn to the building and its load profile.",
   },
   {
-    title: "Commercial and industrial solar",
-    body: "Model returns against your site’s energy use before committing to a system.",
-    href: routes.solution("renewable-energy", "commercial-solar"),
-    photo: photos.commercial,
+    index: "02",
+    title: "One team, end to end",
+    body: "The engineer who designs it stays with it through commissioning.",
   },
   {
-    title: "Battery storage",
-    body: "Keep surplus solar energy for the evening or use it when grid power costs more.",
-    href: routes.solution("renewable-energy", "battery-storage"),
-    photo: photos.battery,
+    index: "03",
+    title: "Measured after handover",
+    body: "Performance is monitored and tuned, not assumed.",
   },
   {
-    title: "EV charging",
-    body: "Plan home, workplace or fleet charging around your power supply and solar generation.",
-    href: routes.solution("electric-mobility", "home-ev-charging"),
-    photo: photos.ev,
+    index: "04",
+    title: "Built to be added to",
+    body: "Systems are sized so storage or charging can follow later.",
   },
 ];
 
-const steps = [
-  ["We listen to how you use energy", "We study your bills, roof and daily routine or site operations before we draw a single panel."],
-  ["We engineer the right system", "We match the panels, inverter, battery and monitoring to your energy use, roof and budget. Your proposal explains the assumptions behind the estimates."],
-  ["We install it properly", "We plan the installation and coordinate connection paperwork where applicable, with attention to cabling, mounting and handover."],
-  ["We stay with you", "We help you set up monitoring and explain the support, servicing and warranty terms for your proposed system."],
+const heroStats = [
+  "46.2 MW installed",
+  "2,500+ projects delivered",
+  "99.4% fleet uptime",
+  "10+ years operating",
+  "NETCC Approved Seller",
+  "Solar Victoria Approved Retailer",
+  "25-year warranty",
+  "4.9★ Google",
+  "Australian owned",
 ];
 
-const showcase = [
-  {
-    title: "Residential rooftop solar",
-    body: "Match generation to household usage and plan space for storage or an EV charger.",
-    href: routes.project("brighton-residence"),
-    photo: photos.residential,
-  },
-  {
-    title: "Commercial rooftop solar",
-    body: "Use site demand and roof capacity to compare system sizes and estimate operating savings.",
-    href: routes.project("norwood-manufacturing"),
-    photo: photos.commercial,
-  },
-  {
-    title: "Fleet EV charging",
-    body: "Plan charging around vehicle schedules, available site power and tariffs.",
-    href: routes.project("geelong-fleet-depot"),
-    photo: photos.ev,
-  },
-];
+const heroImageLight =
+  "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2200&q=80";
+const heroImageDark =
+  "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=2200&q=80";
+const statsImageLight =
+  "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=2200&q=80";
+const statsImageDark =
+  "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=2200&q=80";
 
-const benefits = [
-  ["Lower grid purchases", "The electricity your system generates and uses on site replaces electricity you would otherwise buy."],
-  ["More predictable energy costs", "Solar and storage can reduce your exposure to retail price changes. Backup capability can also help keep selected circuits running."],
-  ["Measurable emissions reductions", "On-site generation can reduce reliance on grid electricity. Commercial customers can use measured generation in their reporting."],
-  ["A system designed to last", "We plan for access, maintenance and future additions, with clear assumptions behind the design and payback."],
-];
-
-const questions = [
-  ["How does solar work?", "Panels turn sunlight into electricity and an inverter makes it usable in your home or business. Surplus can charge a battery or be exported where permitted."],
-  ["How much does solar cost?", "Cost depends on the equipment, system size, roof and electrical work. An itemised proposal sets out the price after a site and usage review."],
-  ["How long will solar take to pay for itself?", "Payback depends on how much energy you use on site, your electricity tariff and system cost. We model your usage and show the assumptions behind your estimate."],
-  ["Is a home battery worth it?", "It often depends on your evening usage, feed-in tariff, energy plan and eligibility for incentives. Comparing solar with and without storage helps you decide."],
-  ["Do you install for businesses as well as homes?", "Yes. We design renewable energy systems around residential and commercial usage, with options for farms, workplaces and fleets."],
-  ["What areas do you serve?", "We’re based in Carlton, Victoria. Share your postcode so we can confirm availability for your address or project."],
-  ["How do I know what size solar system I need?", "We look at how much electricity you use and when, how much suitable roof space you have, and what you plan to add, such as an EV or a heat pump."],
+const journey = [
+  "Enquiry",
+  "Site assessment",
+  "Engineered design",
+  "Approvals",
+  "Installation",
+  "Switch-on and monitoring",
 ];
 
 export default function HomePage() {
+  const popular = mostRequested();
+  const featured = featuredProjects();
+
   return (
     <>
       <section className="hero" data-surface="contrast">
         <div className="hero__media">
           <Image
-            src={photos.solar}
-            alt="Rows of solar panels across a valley"
-            fill
-            sizes="100vw"
+            src={heroImageLight}
+            alt=""
+            width={2200}
+            height={1464}
             fetchPriority="high"
-            className="hero__image"
+            sizes="100vw"
+            className="hero__image hero__image--light"
+          />
+          <Image
+            src={heroImageDark}
+            alt=""
+            width={2200}
+            height={1467}
+            fetchPriority="high"
+            sizes="100vw"
+            className="hero__image hero__image--dark"
           />
         </div>
+
         <div className="container-grid hero__inner">
           <div className="hero__top">
-            <span className="hero__eyebrow">Victoria, Australia</span>
+            <span className="hero__eyebrow">Since 2014 · Victoria, Australia</span>
             <span className="hero__index">01 / Renewable infrastructure</span>
           </div>
+
           <div className="hero__main">
             <h1 className="hero__title">
-              <span className="hero__line">Engineered for</span>
-              <em className="hero__line hero__line--accent">Australian sunlight</em>
+              <span className="hero__line">Engineered</span>
+              <span className="hero__line hero__line--accent">for what&rsquo;s</span>
+              <span className="hero__line hero__line--shift">next.</span>
             </h1>
           </div>
+
           <div className="hero__base">
             <p className="hero__lead">
-              Vagus Energy designs solar, battery and EV charging systems around the way
-              homes, farms and businesses use power across Victoria and Australia.
+              Solar, storage, EV charging, heat pumps and grid integration — designed as
+              one system by the engineers who commission it, then measured after handover.
             </p>
+
             <div className="hero__actions">
-              <ButtonLink href={routes.contact} size="lg">{site.consultationCta}</ButtonLink>
-              <ButtonLink href={routes.projects} size="lg" variant="secondary">See our projects</ButtonLink>
+              <ButtonLink href={contactWithContext("home-hero")} size="lg">
+                {site.consultationCta}
+              </ButtonLink>
+              <ButtonLink href={routes.projects} variant="secondary" size="lg">
+                View projects
+              </ButtonLink>
             </div>
           </div>
         </div>
+
+        <div className="hero__rail">
+          {[0, 1].map((copy) => (
+            <ul
+              key={copy}
+              className="hero__marquee"
+              aria-hidden={copy === 1}
+              aria-label={copy === 0 ? "Credentials" : undefined}
+            >
+              {heroStats.map((stat) => (
+                <li key={stat}>{stat}</li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </section>
 
-      <Section surface="light" label="The Vagus story">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div>
-            <Kicker>The Vagus story</Kicker>
-            <h2 className="mt-5 text-display-3">Australia has the sun. Most systems don’t make the most of it.</h2>
-            <p className="measure mt-6 text-lead">
-              A roof can generate plenty of electricity while a home or business still buys most
-              of its power after dark. Shade, roof orientation and when you use electricity all
-              affect how much a system can save.
-            </p>
-            <p className="measure mt-4">
-              We started Vagus Energy to design systems from the customer’s usage data. We
-              check what the site can generate, compare equipment and sizing options, and explain
-              the numbers before you choose a system. Our team brings more than a decade of
-              experience in Australia’s energy sector.
-            </p>
-            <Link href={routes.about} className="mt-6 inline-block text-accent">About Vagus Energy →</Link>
-          </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-            <Image
-              src={photos.inverter}
-              alt="Wall-mounted residential inverter and electrical equipment"
-              fill
-              sizes="(max-width: 1023px) 100vw, 50vw"
-              className="object-contain"
-            />
-          </div>
-        </div>
-      </Section>
+      <section data-surface="light" data-treatment="C" aria-label="Accreditation">
+        <Container>
+          <ul className="flex gap-8 overflow-x-auto border-t border-hairline py-6 lg:justify-between">
+            {site.trustBar.map((item) => (
+              <li key={item} className="mono-fact whitespace-nowrap">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
-      <Section surface="light" label="How we work" tight>
-        <Kicker>How we work</Kicker>
-        <h2 className="mt-5 text-display-3">How Vagus turns sunlight into savings</h2>
-        <ul className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {steps.map(([title, body], index) => (
-            <li key={title} className="rounded-xl border border-hairline bg-surface p-6">
-              <span className="kicker">0{index + 1}</span>
-              <h3 className="mt-4 text-display-4">{title}</h3>
-              <p className="mt-3 text-body-sm">{body}</p>
+      <Section surface="tint" data-treatment="A" label="What we do" className="what-we-do">
+        <div className="what-we-do__header">
+          <Kicker>What we do</Kicker>
+          <h2>
+            Five capabilities,
+            <br />
+            engineered as
+            <br />
+            one system.
+          </h2>
+        </div>
+
+        <ul className="premium-cards" aria-label="Service capabilities">
+          {categories.map((category) => (
+            <li key={category.slug} className="premium-card">
+              <Link href={routes.category(category.slug)} className="premium-card__link">
+                <span className="premium-card__index">{category.index}</span>
+
+                <div
+                  className="premium-card__media"
+                  style={{ backgroundImage: `url(${dummyImage(category.name)})` }}
+                />
+
+                <span className="premium-card__label">{category.name}</span>
+                <div className="premium-card__meta">
+                  <span>{category.descriptor}</span>
+                  <b>{category.solutions.length} solutions →</b>
+                </div>
+              </Link>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section surface="light" label="Solutions for every kind of energy user" tight>
+      <Section surface="light" data-treatment="B" label="Most requested">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="max-w-[22ch] text-display-3">Solutions for every kind of energy user</h2>
-          <Link href={routes.whatWeDo} className="text-accent">See all solutions →</Link>
-        </div>
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-          {solutions.map(({ title, body, href, photo }) => (
-            <li key={href} className="overflow-hidden rounded-xl border border-hairline bg-surface">
-              <Link href={href} className="group block h-full">
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image src={photo} alt="" fill sizes="(max-width: 479px) 100vw, (max-width: 1279px) 50vw, 25vw" className="object-cover" />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-display-4 group-hover:text-accent">{title}</h3>
-                  <p className="mt-3 text-body-sm">{body}</p>
-                  <span className="mt-5 block text-body-sm text-accent">Explore the solution →</span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section surface="light" label="Project showcase" tight>
-        <Kicker>Project showcase</Kicker>
-        <h2 className="mt-5 text-display-3">Renewable energy in practice</h2>
-        <p className="mt-4 max-w-prose">Explore three project scenarios and the decisions behind each design. Photographs illustrate the equipment and sites.</p>
-        <ul className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-          {showcase.map(({ title, body, href, photo }, index) => (
-            <li key={href} className={`overflow-hidden rounded-xl border border-hairline bg-surface ${index === 0 ? "lg:row-span-2" : ""}`}>
-              <Link href={href} className={`group grid h-full ${index === 0 ? "lg:grid-rows-[1fr_auto]" : "sm:grid-cols-2"}`}>
-                <div className="relative min-h-48">
-                  <Image src={photo} alt="" fill sizes="(max-width: 1023px) 100vw, 55vw" className="object-cover" />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-display-4 group-hover:text-accent">{title}</h3>
-                  <p className="mt-3 text-body-sm">{body}</p>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <ButtonLink href={routes.projects} variant="secondary" className="mt-8">View all projects</ButtonLink>
-      </Section>
-
-      <Section surface="light" label="Why choose Vagus Energy" tight>
-        <Kicker>Why choose Vagus Energy</Kicker>
-        <h2 className="mt-5 text-display-3">What a well-designed system does for you</h2>
-        <ul className="mt-10 grid gap-6 md:grid-cols-2">
-          {benefits.map(([title, body]) => (
-            <li key={title} className="rounded-xl border border-hairline bg-surface p-6">
-              <h3 className="text-display-4">{title}</h3>
-              <p className="mt-3 text-body-sm">{body}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section surface="light" label="Common questions" tight>
-        <h2 className="text-display-3">Common questions about solar and batteries in Australia</h2>
-        <div className="mt-8 divide-y divide-hairline border-y border-hairline">
-          {questions.map(([question, answer]) => (
-            <details key={question} className="py-5">
-              <summary className="cursor-pointer text-body-lg text-ink">{question}</summary>
-              <p className="measure mt-3 text-body-sm">{answer}</p>
-            </details>
-          ))}
-        </div>
-        <Link href={`${routes.resources}#incentives`} className="mt-6 inline-block text-accent">Check current solar and battery incentives →</Link>
-      </Section>
-
-      <Section surface="light" label="Start a consultation" tight>
-        <div className="flex flex-col items-start justify-between gap-8 border-t border-hairline pt-10 lg:flex-row lg:items-end">
           <div>
-            <h2 className="text-display-3">Ready to see what your roof can do?</h2>
-            <p className="measure mt-4">Tell us about your home or business and we’ll explain what we’d need to design a system and estimate its cost and payback.</p>
+            <Kicker>Most requested</Kicker>
+            <h2 className="mt-6 max-w-[16ch] text-display-3">
+              The three systems people ask for first.
+            </h2>
           </div>
-          <ButtonLink href={routes.contact} size="lg">{site.consultationCta}</ButtonLink>
+          <Link href={routes.whatWeDo} className="text-body-sm text-accent">
+            See all solutions →
+          </Link>
+        </div>
+        <ul className="requested">
+          {popular.map((solution, index) => (
+            <li key={solution.slug} className="requested__item">
+              <Link
+                href={routes.solution(solution.category.slug, solution.slug)}
+                className="requested__link"
+              >
+                <span className="requested__index">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <span className="requested__media">
+                  <Image
+                    src={dummyImage(solution.name)}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                  />
+                </span>
+
+                <span className="requested__head">
+                  <span className="requested__name">{solution.name}</span>
+                  <TierBadge tier={solution.tier} />
+                </span>
+
+                {solution.spec ? (
+                  <span className="requested__spec">{solution.spec}</span>
+                ) : null}
+                <span className="requested__outcome">{solution.outcome}</span>
+
+                {solution.investment ? (
+                  <span className="requested__price">
+                    <em>From</em>
+                    {solution.investment.split("–")[0].trim()}
+                  </span>
+                ) : null}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section surface="tint" data-treatment="C" label="How we work">
+        <Kicker>How we work</Kicker>
+        <h2 className="mt-6 max-w-[18ch] text-display-3">Method, not salesmanship.</h2>
+        <ul className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {howWeWork.map((item) => (
+            <li key={item.index} className="rounded-xl border border-hairline bg-surface p-6">
+              <span className="kicker">{item.index}</span>
+              <h3 className="mt-4 text-display-4">{item.title}</h3>
+              <p className="mt-3 text-body-sm">{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section surface="light" data-treatment="A" label="Featured projects">
+        <Kicker>Selected work</Kicker>
+        <h2 className="mt-6 max-w-[16ch] text-display-3">Systems already running.</h2>
+        <ul className="mt-12 grid gap-10 lg:grid-cols-[1.6fr_1fr]">
+          {featured.map((project) => (
+            <li key={project.slug}>
+              <Link href={routes.project(project.slug)} className="group block">
+                <MediaSlot label={project.name} className="aspect-[16/10]" />
+                <span className="mono-fact mt-5 block">
+                  {project.industry} · {project.suburb} · {project.year}
+                </span>
+                <span className="mt-2 block font-display text-display-4 text-ink group-hover:text-accent">
+                  {project.name}
+                </span>
+                <ul className="mt-5 flex flex-wrap gap-8 border-t border-hairline pt-5">
+                  {project.metrics.map((metric) => (
+                    <li key={metric.label}>
+                      <span className="block font-display text-[1.75rem] text-ink">
+                        {metric.value}
+                      </span>
+                      <span className="mono-fact">{metric.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-12">
+          <Link href={routes.projects} className="text-body-sm text-accent">
+            All projects →
+          </Link>
         </div>
       </Section>
 
-      <Section surface="light" label="Our commitments" tight>
-        <h2 className="text-display-4">Our commitments</h2>
+      <section data-surface="light" data-treatment="E" className="relative">
+        <MediaSlot
+          label="Statistics over full-bleed imagery"
+          lightSrc={statsImageLight}
+          darkSrc={statsImageDark}
+          className="min-h-[60svh] w-full"
+        >
+          <Container>
+            <ul className="grid gap-10 md:grid-cols-2 xl:grid-cols-4">
+              {[
+                { value: "46.2", label: "MW installed" },
+                { value: "2,500+", label: "Projects delivered" },
+                { value: "99.4%", label: "Fleet uptime" },
+                { value: "10+", label: "Years operating" },
+              ].map((stat) => (
+                <li key={stat.label}>
+                  <span className="block font-display text-display-2 text-ink">
+                    {stat.value}
+                  </span>
+                  <span className="kicker mt-2 block">{stat.label}</span>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </MediaSlot>
+      </section>
+
+      <Section surface="light" data-treatment="D" label="Customer journey">
+        <Kicker>The journey</Kicker>
+        <h2 className="mt-6 max-w-[18ch] text-display-3">
+          Six steps, one team, no handovers.
+        </h2>
+        <ol className="mt-12 grid gap-px border border-hairline bg-hairline md:grid-cols-2 xl:grid-cols-6">
+          {journey.map((step, index) => (
+            <li key={step} className="bg-bg p-6">
+              <span className="kicker">{String(index + 1).padStart(2, "0")}</span>
+              <span className="mt-3 block text-body-sm text-ink">{step}</span>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section surface="cream" data-treatment="B" label="Customer story">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <MediaSlot label="Customer story video — 60–90s, captioned" className="aspect-video" />
+          <div>
+            <Kicker>Customer story</Kicker>
+            <blockquote className="mt-6">
+              <p className="text-display-4">
+                “They sized it to the house, not to a price list. Three years on it still
+                does what they said it would.”
+              </p>
+              <footer className="mono-fact mt-6">
+                <cite className="not-italic">Homeowner · Brighton</cite>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </Section>
+
+      <Section surface="cream" data-treatment="F" label="Engineering statement">
+        <p className="mx-auto max-w-[20ch] text-center font-display text-display-2 text-ink">
+          Engineered for what&rsquo;s next.
+        </p>
+      </Section>
+
+      <Section surface="light" data-treatment="C" label="Start a consultation">
+        <div className="flex flex-col items-start justify-between gap-8 border-t border-hairline pt-12 lg:flex-row lg:items-end">
+          <h2 className="max-w-[16ch] text-display-3">
+            An engineer will call you back.
+          </h2>
+          <div className="flex flex-wrap gap-4">
+            <ButtonLink href={contactWithContext("home")} size="lg">
+              {site.consultationCta}
+            </ButtonLink>
+            <ButtonLink href={routes.projects} variant="secondary" size="lg">
+              View projects
+            </ButtonLink>
+          </div>
+        </div>
+      </Section>
+
+      <Section surface="tint" tight label="Accreditations and assurance">
+        <h2 className="text-display-4">Accreditations and assurance</h2>
         <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-          {site.trustBar.map((label) => (
-            <li key={label} className="grid min-h-24 place-items-center rounded-xl border border-hairline bg-surface p-4 text-center text-body-sm font-medium text-ink">{label}</li>
+          {[...site.accreditations.map(({ label }) => label), "Australian owned"].map((label) => (
+            <li key={label} className="flex min-h-28 flex-col items-center justify-center gap-3 rounded-xl border border-hairline bg-surface p-4 text-center text-body-sm font-medium text-ink">
+              <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-accent/10 text-accent">✓</span>
+              {label}
+            </li>
           ))}
         </ul>
       </Section>
